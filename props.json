@@ -1,20 +1,52 @@
 {
-  "appName": "Your App",
+  "appName": "Wisdom Tower Academy",
   "logo": "",
-  "music": "",
-  "musicVolume": 0.35,
+  "music": "avicci.mp3",
+  "musicVolume": 0.5,
   "voiceover": "",
   "brand": {
-    "bg1": "#0f172a",
-    "bg2": "#1e1b4b",
-    "accent": "#22d3ee",
-    "accent2": "#a78bfa"
+    "bg1": "#060B15",
+    "bg2": "#111B2E",
+    "card": "#0A101C",
+    "accent": "#22E0FF",
+    "accent2": "#FFD54A",
+    "pink": "#FF4FD8",
+    "muted": "#AAB6C8"
   },
   "scenes": [
-    {"type": "hook", "text": "Still doing this the hard way?", "seconds": 3},
-    {"type": "feature", "title": "Feature one", "text": "Do more in half the time", "media": "", "seconds": 6},
-    {"type": "feature", "title": "Feature two", "text": "Everything in one place", "media": "", "seconds": 6},
-    {"type": "feature", "title": "Feature three", "text": "Simple and beautiful", "media": "", "seconds": 6},
-    {"type": "cta", "text": "Try it free today", "button": "Download now", "seconds": 4}
+    {"type": "hook", "text": "Exams Are Close. Are You Ready?", "seconds": 5},
+    {"type": "brand", "motto": "There's a better way to learn!", "seconds": 5},
+    {"type": "price", "seconds": 7,
+      "big": 300, "unit": "ETB", "sub": "Full Year Package",
+      "cards": [
+        {"t": "Freshman", "d": "20+ courses and free CoC prep"},
+        {"t": "Grade 12", "d": "9 subjects and solved EUEE 2014 to 2018"},
+        {"t": "ECE Year 1 to 5", "d": "300 ETB per academic year"},
+        {"t": "Grade 9, 10, 11 and Remedial", "d": "Full curriculum, every subject"}
+      ],
+      "footer": "Chapters 1 and 2 free in every course"},
+    {"type": "feature", "seconds": 7, "title": "Study Smarter", "text": "Notes, Flashcards and Exams in One App",
+      "chips": ["40 Flashcards Per Chapter", "20 Question Chapter Exams", "40 Question Bank Items"],
+      "media": ["Screenshot_20261211-202911.jpg", "Screenshot_20261211-202914.jpg"]},
+    {"type": "feature", "seconds": 7, "title": "Play To Learn", "text": "Beat Every Wave With Wisdom Defense",
+      "chips": ["Wisdom Defense", "Match Game", "80 Game Questions Per Chapter"],
+      "media": ["Screenshot_20261211-202918.jpg", "Screenshot_20261211-202921.jpg"]},
+    {"type": "feature", "seconds": 7, "title": "Free Study Tools", "text": "AI Tutor, Planner and GPA Calculator",
+      "chips": ["AI Tutor", "12 Band GPA Calculator", "Pomodoro Focus Timer"],
+      "media": ["Screenshot_20261211-202929.jpg", "Screenshot_20261211-202934.jpg"]},
+    {"type": "feature", "seconds": 7, "title": "Try It Free", "text": "Chapters 1 and 2 Open For Everyone",
+      "chips": ["Free MoE Textbooks", "Free Chapters 1 and 2", "Life Savers For ECE"],
+      "media": ["Screenshot_20261211-202941.jpg", "Screenshot_20261211-202911.jpg"]},
+    {"type": "proof", "seconds": 7, "headline": "Built For Ethiopian Students",
+      "stats": [
+        {"n": 300, "suffix": " ETB", "label": "Full Year Package"},
+        {"n": 80, "suffix": "", "label": "Game Questions Per Chapter"},
+        {"n": 40, "suffix": "", "label": "Flashcards Per Chapter"},
+        {"n": 4, "prefix": "Under ", "suffix": " Hrs", "label": "Support Response"}
+      ],
+      "ribbon": "Top Scorers Win Free Premium"},
+    {"type": "cta", "seconds": 8, "text": "Start Learning Today", "button": "Join Free Now",
+      "url": "wisdom-tower-academy.live", "handle": "@wisdom_tower_academy",
+      "pay": "Telebirr   CBE   Bank of Abyssinia"}
   ]
 }
