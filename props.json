@@ -1,7 +1,20 @@
 {
-  "hook": "Still doing this the hard way?",
-  "feature": "Meet your new favorite app",
-  "cta": "Download now",
-  "bgColor": "#0f172a",
-  "accentColor": "#22d3ee"
+  "appName": "Your App",
+  "logo": "",
+  "music": "",
+  "musicVolume": 0.35,
+  "voiceover": "",
+  "brand": {
+    "bg1": "#0f172a",
+    "bg2": "#1e1b4b",
+    "accent": "#22d3ee",
+    "accent2": "#a78bfa"
+  },
+  "scenes": [
+    {"type": "hook", "text": "Still doing this the hard way?", "seconds": 3},
+    {"type": "feature", "title": "Feature one", "text": "Do more in half the time", "media": "", "seconds": 6},
+    {"type": "feature", "title": "Feature two", "text": "Everything in one place", "media": "", "seconds": 6},
+    {"type": "feature", "title": "Feature three", "text": "Simple and beautiful", "media": "", "seconds": 6},
+    {"type": "cta", "text": "Try it free today", "button": "Download now", "seconds": 4}
+  ]
 }
