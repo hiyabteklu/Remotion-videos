@@ -121,7 +121,7 @@ const Words = ({text, size, color, accent, delay = 0}: any) => {
   );
 };
 
-// White mark on black rounded box: short bar, tall bar, stacked WISDOM / TOWER
+// Official logo is white on transparent, so it always sits on the black rounded box
 const Logo = ({size, brand}: {size: number; brand: any}) => (
   <div
     style={{
@@ -132,18 +132,13 @@ const Logo = ({size, brand}: {size: number; brand: any}) => (
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: size * 0.07,
+      padding: size * 0.12,
+      boxSizing: 'border-box',
+      border: '2px solid rgba(34,224,255,0.35)',
       boxShadow: `0 0 ${size * 0.4}px ${brand.accent}66`,
     }}
   >
-    <div style={{display: 'flex', alignItems: 'flex-end', gap: size * 0.05, height: size * 0.5}}>
-      <div style={{width: size * 0.07, height: size * 0.3, background: '#fff', borderRadius: 3}} />
-      <div style={{width: size * 0.07, height: size * 0.5, background: '#fff', borderRadius: 3}} />
-    </div>
-    <div style={{fontFamily, fontWeight: 800, color: '#fff', fontSize: size * 0.15, lineHeight: 1.05, letterSpacing: '0.02em'}}>
-      <div>WISDOM</div>
-      <div>TOWER</div>
-    </div>
+    <Img src={staticFile('logo.png')} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
   </div>
 );
 
