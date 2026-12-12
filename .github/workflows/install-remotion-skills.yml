@@ -11,6 +11,9 @@ jobs:
           git clone --depth 1 https://github.com/remotion-dev/skills.git /tmp/rs
           mkdir -p .agents/skills .claude
           cp -r /tmp/rs/skills/. .agents/skills/
+          git clone https://github.com/haidrrrry/claude-remotion-skill.git /tmp/cm
+          git -C /tmp/cm checkout f76b998b8835f4f5a89e2485b531497dffc0c407
+          cp -r /tmp/cm/remotion-motion-graphics .agents/skills/
           ln -sfn ../.agents/skills .claude/skills
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
