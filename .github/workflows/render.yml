@@ -1,7 +1,10 @@
 name: Render video
 on:
   workflow_dispatch:
-
+    inputs:
+      composition:
+        description: Which video to render (Reel or Promo)
+        default: Reel
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -11,7 +14,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npx remotion render src/index.ts Promo out/video.mp4
+      - run: npx remotion render src/index.ts ${{ inputs.composition }} out/video.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: video
