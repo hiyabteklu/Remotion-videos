@@ -14,6 +14,9 @@ jobs:
           git clone https://github.com/haidrrrry/claude-remotion-skill.git /tmp/cm
           git -C /tmp/cm checkout f76b998b8835f4f5a89e2485b531497dffc0c407
           cp -r /tmp/cm/remotion-motion-graphics .agents/skills/
+          git clone https://github.com/iart-ai/tiktok-video-skills.git /tmp/tt
+          git -C /tmp/tt checkout 51e1a78c4b9dd268fd2415e83a6db6d1892807e5
+          cp -r /tmp/tt/skills/. .agents/skills/
           ln -sfn ../.agents/skills .claude/skills
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
