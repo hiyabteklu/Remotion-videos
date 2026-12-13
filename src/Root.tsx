@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {Promo} from './Promo';
 import {Reel} from './Reel';
+import {TextPromo} from './TextPromo';
 import props from '../props.json';
 
 export const Root = () => (
@@ -29,6 +30,15 @@ export const Root = () => (
       width={1080}
       height={1920}
       defaultProps={{music: 'avicci.mp3', musicVolume: 0.3} as any}
+    />
+    <Composition
+      id='TextPromo'
+      component={TextPromo as any}
+      durationInFrames={1800}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{music: 'avicci.mp3', musicVolume: 0.34} as any}
     />
   </>
 );
