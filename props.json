@@ -2,48 +2,92 @@
   "appName": "Wisdom Tower Academy",
   "logo": "logo.png",
   "music": "avicci.mp3",
-  "musicVolume": 0.5,
+  "musicVolume": 0.36,
   "voiceover": "",
   "brand": {
-    "bg1": "#060B15",
-    "bg2": "#111B2E",
-    "card": "#0A101C",
-    "accent": "#22E0FF",
-    "accent2": "#FFD54A",
-    "pink": "#FF4FD8",
-    "muted": "#AAB6C8"
+    "bg1": "#06090F",
+    "bg2": "#0E1626",
+    "card": "#111A2B",
+    "accent": "#10B981",
+    "accent2": "#2563EB",
+    "silver": "#CBD5E1",
+    "muted": "#8B98AD"
   },
   "scenes": [
-    {"type": "hook", "text": "Exams Are Close. Are You Ready?", "seconds": 5},
-    {"type": "brand", "motto": "There's a better way to learn!", "seconds": 5},
-    {"type": "price", "seconds": 7,
-      "big": 300, "unit": "ETB", "sub": "Full Year Package",
+    {
+      "type": "hook",
+      "text": "Stop Guessing. Master Every Exam.",
+      "am": "በግምት ማጥናት ይብቃ። ለፈተና በብልሃት ይዘጋጁ።",
+      "seconds": 5
+    },
+    {
+      "type": "brand",
+      "motto": "Built for clarity. Designed to win.",
+      "am": "ዊዝደም ታወር አካዳሚ · ለግልጽነት የተሰራ።",
+      "seconds": 5
+    },
+    {
+      "type": "price",
+      "seconds": 7,
+      "big": 300,
+      "unit": "ETB",
+      "sub": "Full Academic Year · ለሙሉ አንድ ዓመት",
       "cards": [
-        {"t": "Freshman", "d": "20+ courses and free CoC prep"},
-        {"t": "Grade 12", "d": "9 subjects and solved EUEE 2014 to 2018"},
-        {"t": "ECE Year 1 to 5", "d": "300 ETB per academic year"},
-        {"t": "Grade 9, 10, 11 and Remedial", "d": "Full curriculum, every subject"}
+        {"t": "Grade 9 – 12 · 9ኛ – 12ኛ ክፍል", "d": "9 subjects & solved EUEE (2014–2018)"},
+        {"t": "Freshman & Remedial · ፍሬሽማን", "d": "20+ courses + free CoC preparation"},
+        {"t": "ECE Year 1 – 5 · ECE 1ኛ – 5ኛ ዓመት", "d": "Tailored to Ethiopian universities"}
       ],
-      "footer": "Chapters 1 and 2 free in every course"},
-    {"type": "feature", "seconds": 9, "title": "Every Course", "text": "Your Whole Year in One App",
-      "chips": ["ECE Year 1 to 5", "Semester 1 and 2", "Custom University Adaptation"],
-      "media": ["Screenshot_20261211-202914.jpg", "Screenshot_20261211-202918.jpg", "Screenshot_20261211-202921.jpg"]},
-    {"type": "feature", "seconds": 9, "title": "Study Smarter", "text": "Notes, Flashcards and Question Banks",
-      "chips": ["Track Your Progress", "40 Flashcards Per Chapter", "40 Question Bank Items"],
-      "media": ["Screenshot_20261211-202929.jpg"]},
-    {"type": "feature", "seconds": 10, "title": "Life Savers", "text": "Last Minute Exam Sheets Offline",
-      "chips": ["Formula Sheets", "Solved Past Exams", "Saved Offline"],
-      "media": ["Screenshot_20261211-202934.jpg", "Screenshot_20261211-202941.jpg"]},
-    {"type": "proof", "seconds": 9, "headline": "Built For Ethiopian Students",
+      "footer": "Chapters 1 & 2 Free · ምዕራፍ 1 እና 2 በነፃ"
+    },
+    {
+      "type": "feature",
+      "seconds": 9,
+      "title": "Every Stage",
+      "text": "Your Whole Year in One App",
+      "am": "ሙሉ የትምህርት ዓመትዎ በአንድ መተግበሪያ",
+      "chips": ["ECE Year 1 to 5", "Semester 1 & 2", "University Adapted"],
+      "media": ["Screenshot_20261211-202914.jpg", "Screenshot_20261211-202918.jpg", "Screenshot_20261211-202921.jpg"]
+    },
+    {
+      "type": "feature",
+      "seconds": 9,
+      "title": "Study Smarter",
+      "text": "Notes, Flashcards & Question Banks",
+      "am": "ግልጽ ኖቶች፣ 40 ፍላሽካርዶች እና የጥያቄ ባንክ",
+      "chips": ["Track Progress", "40 Flashcards / Ch", "40 Q-Bank Items"],
+      "media": ["Screenshot_20261211-202929.jpg"]
+    },
+    {
+      "type": "feature",
+      "seconds": 9,
+      "title": "Life Savers",
+      "text": "Offline Exam Sheets Ready Anytime",
+      "am": "የፈተና ሳምንት አድኝ ኖቶች ያለ ኢንተርኔት",
+      "chips": ["Formula Sheets", "Solved Past Exams", "100% Offline"],
+      "media": ["Screenshot_20261211-202934.jpg", "Screenshot_20261211-202941.jpg"]
+    },
+    {
+      "type": "proof",
+      "seconds": 8,
+      "headline": "Built For Ethiopian Students",
+      "am": "ለኢትዮጵያ ተማሪዎች የተዘጋጀ",
       "stats": [
         {"n": 300, "suffix": " ETB", "label": "Full Year Package"},
-        {"n": 80, "suffix": "", "label": "Game Questions Per Chapter"},
-        {"n": 40, "suffix": "", "label": "Flashcards Per Chapter"},
-        {"n": 4, "prefix": "Under ", "suffix": " Hrs", "label": "Support Response"}
+        {"n": 80, "suffix": "", "label": "Game Questions / Ch"},
+        {"n": 40, "suffix": "", "label": "Flashcards / Ch"},
+        {"n": 4, "prefix": "< ", "suffix": " Hrs", "label": "Support Response"}
       ],
-      "ribbon": "Top Scorers Win Free Premium"},
-    {"type": "cta", "seconds": 8, "text": "Start Learning Today", "button": "Join Free Now",
-      "url": "wisdom-tower-academy.live", "handle": "@wisdom_tower_academy",
-      "pay": "Telebirr   CBE   Bank of Abyssinia"}
+      "ribbon": "Top Scorers Win Free Premium · ከፍተኛ ውጤት በነፃ ፕሪሚየም"
+    },
+    {
+      "type": "cta",
+      "seconds": 8,
+      "text": "Study With Clarity Today",
+      "am": "በብልሃት ያጥኑ። ዛሬውኑ በነፃ ይጀምሩ።",
+      "button": "Join Free Now",
+      "url": "wisdom-tower-academy.live",
+      "handle": "@wisdom_tower_academy",
+      "pay": "Telebirr   ·   CBE   ·   Bank of Abyssinia"
+    }
   ]
 }

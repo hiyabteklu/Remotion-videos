@@ -1,10 +1,28 @@
-// Anton advance widths (em) for ASCII 32..126, used to size and space type deterministically.
-const W = [
-  0.234, 0.229, 0.429, 0.546, 0.462, 1.057, 0.52, 0.214, 0.291, 0.291, 0.452, 0.355, 0.236, 0.311, 0.229, 0.405,
-  0.494, 0.331, 0.494, 0.494, 0.494, 0.494, 0.494, 0.494, 0.494, 0.494, 0.242, 0.245, 0.321, 0.311, 0.321, 0.492,
-  0.864, 0.485, 0.479, 0.474, 0.493, 0.412, 0.399, 0.485, 0.499, 0.227, 0.466, 0.472, 0.397, 0.746, 0.498, 0.486,
-  0.472, 0.494, 0.477, 0.461, 0.396, 0.474, 0.469, 0.712, 0.484, 0.446, 0.41, 0.318, 0.405, 0.318, 0.474, 0.365,
-  0.317, 0.483, 0.501, 0.491, 0.498, 0.488, 0.28, 0.504, 0.505, 0.243, 0.263, 0.491, 0.248, 0.758, 0.499, 0.497,
-  0.501, 0.498, 0.347, 0.475, 0.305, 0.499, 0.461, 0.696, 0.459, 0.461, 0.386, 0.34, 0.216, 0.34, 0.493,
+// Deterministic character width approximation for both Latin and Ethiopic (Amharic) scripts
+// so headlines never overflow safe horizontal margins on 1080px vertical frames.
+const ASCII_W = [
+  0.28, 0.28, 0.44, 0.58, 0.55, 0.88, 0.66, 0.24, 0.34, 0.34, 0.48, 0.56, 0.28, 0.38, 0.28, 0.42,
+  0.58, 0.44, 0.56, 0.56, 0.58, 0.56, 0.56, 0.54, 0.56, 0.56, 0.28, 0.28, 0.54, 0.56, 0.54, 0.52,
+  0.88, 0.68, 0.66, 0.68, 0.7, 0.6, 0.56, 0.72, 0.7, 0.3, 0.54, 0.66, 0.56, 0.86, 0.72, 0.74,
+  0.64, 0.74, 0.66, 0.62, 0.6, 0.7, 0.66, 0.92, 0.66, 0.64, 0.6, 0.34, 0.42, 0.34, 0.52, 0.48,
+  0.34, 0.56, 0.58, 0.54, 0.58, 0.56, 0.36, 0.58, 0.58, 0.26, 0.28, 0.54, 0.26, 0.86, 0.58, 0.58,
+  0.58, 0.58, 0.38, 0.52, 0.38, 0.58, 0.54, 0.78, 0.54, 0.54, 0.5, 0.36, 0.26, 0.36, 0.56,
 ];
-export const charW = (c: string) => W[c.charCodeAt(0) - 32] ?? 0.55;
+
+export const isEthiopicChar = (code: number): boolean =>
+  (code >= 0x1200 && code <= 0x137f) ||
+  (code >= 0x1380 && code <= 0x139f) ||
+  (code >= 0x2d80 && code <= 0x2ddf);
+
+export const charW = (c: string): number => {
+  const code = c.charCodeAt(0);
+  if (isEthiopicChar(code)) return 0.76;
+  if (code >= 32 && code <= 126) return ASCII_W[code - 32] ?? 0.56;
+  return 0.62;
+};
+
+export const fitTextSize = (text: string, maxW = 900, cap = 150, min = 28): number => {
+  const em = Array.from(text).reduce((sum, ch) => sum + charW(ch), 0);
+  const computed = Math.floor(maxW / Math.max(em, 0.5));
+  return Math.max(min, Math.min(cap, computed));
+};

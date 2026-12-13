@@ -8,9 +8,9 @@ import {IconChip, getIcon} from './Icons';
 const anton = loadAnton().fontFamily;
 const poppins = loadPoppins('normal', {weights: ['700', '800'], subsets: ['latin']}).fontFamily;
 
-const PAPER = '#F3EEE3';
-const INK = '#0B1220';
-const GOLD = '#FFD54A';
+const PAPER = '#F4F7FA';
+const INK = '#06090F';
+const GOLD = '#10B981';
 
 const out = Easing.bezier(0.16, 1, 0.3, 1);
 const prog = (f: number, a: number, b: number) =>
