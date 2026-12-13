@@ -24,11 +24,11 @@ export const Root = () => (
     <Composition
       id='Reel'
       component={Reel as any}
-      durationInFrames={450}
+      durationInFrames={360}
       fps={30}
       width={1080}
       height={1920}
-      defaultProps={{music: 'avicci.mp3', musicVolume: 0.6} as any}
+      defaultProps={{music: 'avicci.mp3', musicVolume: 0.3} as any}
     />
   </>
 );
