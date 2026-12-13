@@ -1,44 +1,60 @@
 ---
 name: motion-sfx-icons
-description: Use for EVERY Remotion video in this repo. Rules for adding sound effects (the generated SFX pack) and icons (lucide) so videos feel fast, punchy and alive. Read before writing or editing any composition.
+description: Use for EVERY Remotion video in this repo. Rules for adding sound effects (the generated 52-sound pack) and icons (lucide) so videos feel fast, punchy and alive. Read before writing or editing any composition.
 ---
 
 # Motion SFX and icons
 
 A video with motion but no sound feels like a slideshow. Every visible motion gets a sound, and icons carry meaning so screens are never just text on a color.
 
-## Sound pack
+## Sound pack (52 sounds)
 
-Files are generated into `public/sfx/*.wav` by `scripts/make-sfx.js` on `npm install`. If they are missing, run `node scripts/make-sfx.js`. Play one with the helper:
+Files are generated into `public/sfx/*.wav` (stereo, with room reverb) by `scripts/make-sfx.js` on `npm install`. If they are missing, run `node scripts/make-sfx.js`. Play one with the helper:
 
 ```tsx
 import {Sfx} from './Sfx';
 <Sfx name='hit' at={16} volume={0.9} />   // `at` = absolute frame of the composition
 ```
 
-| Name | Use it for |
+To use a real recording, put `<name>.wav` in `public/sfx-custom/`. It replaces the generated sound with the same name.
+
+### Pick by what is moving
+
+| Motion on screen | Sound |
 | --- | --- |
-| `hit` | text slamming in, logo landing, any hard impact (pair with camera shake) |
-| `boom` | the biggest moment only: hook payoff, big section change (max 1 to 2 per video) |
-| `whoosh` | wipes, circle reveals, things flying across the screen (about 0.7s) |
-| `whoosh-short` | quick swaps: screenshot change, small slides, exits |
-| `pop` | icons, chips, pills, stickers appearing (stagger them, volume 0.5) |
-| `click` | small text lines appearing, UI taps, secondary words |
-| `tick` | counters counting up: one per 4 to 6 frames |
-| `ding` | a number or price landing, a check mark, a success |
-| `chime` | final call to action or end of the video |
-| `riser` | 2s build before a big reveal, ends ON the reveal frame |
-| `reverse` | 0.8s swell right before an impact or wipe, ends on the impact frame |
-| `glitch` | cuts, errors, tech or hacker moments |
-| `sparkle` | shine on a payoff, with `ding` or `chime` |
+| Text or shape slams in, logo lands | `hit` (add camera shake). Biggest moment only: `boom` or `impact-cinematic` (max 1 to 2 per video) |
+| Wipe, circle reveal, fast pan | `whoosh` (left to right), `whoosh-down` (right to left), `whoosh-short` for small swaps, `whoosh-fast` or `swipe` for quick UI swipes |
+| Soft ambient move, long drift | `swoosh-air` |
+| Icon, chip or sticker appears | `pop` (stagger, volume 0.5). Bubbly or playful: `bubble` |
+| Small text line, caption, UI tap | `click`, `tap`, `toggle`, `mouse-click` |
+| Typing | `key` for one letter, `keyboard` for a burst |
+| Number counting up | `tick` every 4 to 6 frames, or `clock-tick` for a timer |
+| Number or price lands, success | `ding`, then `success` or `coin`. Money: `cash-register` |
+| Final call to action, end of video | `chime`, with `sparkle` or `magic` |
+| Notification, message, new item | `notification`, `message-send` |
+| Error, warning, wrong answer | `error` |
+| Photo, screenshot, capture moment | `camera-shutter` |
+| Page, document, paper moves | `paper` |
+| Tension before a reveal | `riser` (2s, ends ON the reveal frame) or `reverse` (0.8s, ends on the impact frame) |
+| Release after a reveal | `downlifter` |
+| Tech, scanning, sci-fi | `scan`, `laser`, `power-up`, `power-down`, `beep` |
+| Glitch cut, digital error | `glitch` |
+| Countdown | `countdown-beep` each second, `drum-roll` into the reveal |
+| Heartbeat, suspense | `heartbeat` |
+| Crowd reaction, win | `applause` |
+| Something breaks | `glass-break` |
+| Beat building | `drum-kick`, `drum-snare`, `drum-clap`, `hihat`, `hihat-open` on a steady grid |
+| Dramatic chord or title sting | `stinger`, `sub-drop` for a low drop |
 
 ### Rules
 1. Every slam, wipe, pop, count and cut has a sound on the same frame as the motion starts (or the impact frame).
 2. Build then hit: `reverse` or `riser` first, then `hit` or `boom` exactly where it ends.
 3. Never stack more than 3 sounds on the same frame. Never put `boom` on every cut.
-4. Mix: music volume 0.25 to 0.35, SFX 0.5 to 1.0. Impacts loud (0.9 to 1), pops and clicks quiet (0.5 to 0.6).
-5. Add a camera shake (translate the whole scene for 8 to 10 frames) on every `hit` and `boom`.
-6. If a sound does not match a visible motion, delete it.
+4. Mix: music volume 0.25 to 0.35, SFX 0.5 to 1.0. Impacts loud (0.9 to 1), pops, clicks and keys quiet (0.5 to 0.6).
+5. Add a camera shake (translate the whole scene for 8 to 10 frames) on every `hit`, `boom` and `impact-cinematic`.
+6. Match the sound to the object: money gets `coin` or `cash-register`, typing gets `key`, photos get `camera-shutter`. Do not use a generic whoosh for everything.
+7. Reverb tails are long on big impacts (up to 3s). Leave room before the next big sound.
+8. If a sound does not match a visible motion, delete it.
 
 ## Icons
 
