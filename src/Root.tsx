@@ -3,10 +3,20 @@ import {Composition} from 'remotion';
 import {Promo} from './Promo';
 import {Reel} from './Reel';
 import {TextPromo} from './TextPromo';
+import {UniversitiesPromo} from './UniversitiesPromo';
 import props from '../props.json';
 
 export const Root = () => (
   <>
+    <Composition
+      id="UniversitiesPromo"
+      component={UniversitiesPromo as any}
+      durationInFrames={2700}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{music: 'avicci.mp3', musicVolume: 0.38, sfxVolume: 0.9} as any}
+    />
     <Composition
       id="TextPromo"
       component={TextPromo as any}

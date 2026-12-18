@@ -11,6 +11,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import {UniversitiesPromo} from './UniversitiesPromo';
 import {TextPromo} from './TextPromo';
 import {Promo} from './Promo';
 import promoProps from '../props.json';
@@ -24,38 +25,67 @@ import {
   formatTimecode,
   type SceneId,
 } from './textpromo/theme';
+import {
+  UNI_DURATION_FRAMES,
+  UNI_SCENES,
+  UNI_SCENE_BY_ID,
+  formatUniTimecode,
+  type UniSceneId,
+} from './universities/timeline';
 import {SoundAudition} from './studio/SoundAudition';
+import {UniversityRosterPanel} from './studio/UniversityRosterPanel';
 
-type CompositionChoice = 'TextPromo' | 'Promo';
+type CompositionChoice = 'UniversitiesPromo' | 'TextPromo' | 'Promo';
 
 export const App: React.FC = () => {
   const playerRef = useRef<PlayerRef>(null);
-  const [composition, setComposition] = useState<CompositionChoice>('TextPromo');
+  const [composition, setComposition] = useState<CompositionChoice>('UniversitiesPromo');
   const [currentFrame, setCurrentFrame] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const [musicVolume, setMusicVolume] = useState<number>(0.36);
-  const [sfxVolume, setSfxVolume] = useState<number>(1.0);
+  const [musicVolume, setMusicVolume] = useState<number>(0.38);
+  const [sfxVolume, setSfxVolume] = useState<number>(0.9);
   const [muted, setMuted] = useState<boolean>(false);
   const [copiedCmd, setCopiedCmd] = useState<boolean>(false);
 
-  // Allow optional ?scene=<id> or ?frame=<n> deep-linking into a specific frame
+  const totalFrames = composition === 'UniversitiesPromo' ? UNI_DURATION_FRAMES : DURATION_FRAMES;
+  const storyboard = composition === 'UniversitiesPromo' ? UNI_SCENES : SCENES;
+  const formatClock = composition === 'UniversitiesPromo' ? formatUniTimecode : formatTimecode;
+
+  // Optional ?comp=..., ?scene=..., or ?frame=... deep-linking
   const initialSeekRef = useRef<number | null>(null);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const sceneParam = params.get('scene') as SceneId | null;
+    const compParam = params.get('comp') as CompositionChoice | null;
+    if (
+      compParam === 'UniversitiesPromo' ||
+      compParam === 'TextPromo' ||
+      compParam === 'Promo'
+    ) {
+      setComposition(compParam);
+    }
+
+    const sceneParam = params.get('scene');
     const frameParam = params.get('frame');
     let target: number | null = null;
-    if (sceneParam && SCENE_BY_ID[sceneParam]) {
-      target = SCENE_BY_ID[sceneParam].previewFrame;
+    if (sceneParam && UNI_SCENE_BY_ID[sceneParam as UniSceneId]) {
+      setComposition('UniversitiesPromo');
+      target = UNI_SCENE_BY_ID[sceneParam as UniSceneId].previewFrame;
+    } else if (sceneParam && SCENE_BY_ID[sceneParam as SceneId]) {
+      setComposition('TextPromo');
+      target = SCENE_BY_ID[sceneParam as SceneId].previewFrame;
     } else if (frameParam !== null && !Number.isNaN(Number(frameParam))) {
-      target = Math.max(0, Math.min(DURATION_FRAMES - 1, Number(frameParam)));
+      const cap =
+        compParam === 'TextPromo' || compParam === 'Promo'
+          ? DURATION_FRAMES - 1
+          : UNI_DURATION_FRAMES - 1;
+      target = Math.max(0, Math.min(cap, Number(frameParam)));
     }
     if (target !== null) {
       initialSeekRef.current = target;
       setCurrentFrame(target);
       const timer = window.setTimeout(() => {
         playerRef.current?.seekTo(target!);
-      }, 120);
+      }, 140);
       return () => window.clearTimeout(timer);
     }
   }, []);
@@ -88,9 +118,10 @@ export const App: React.FC = () => {
 
   const activeScene = useMemo(() => {
     return (
-      SCENES.find((s) => currentFrame >= s.from && currentFrame < s.to) ?? SCENES[SCENES.length - 1]
+      storyboard.find((s) => currentFrame >= s.from && currentFrame < s.to) ??
+      storyboard[storyboard.length - 1]
     );
-  }, [currentFrame]);
+  }, [currentFrame, storyboard]);
 
   const togglePlay = useCallback(() => {
     const player = playerRef.current;
@@ -117,7 +148,17 @@ export const App: React.FC = () => {
     setCurrentFrame(frame);
   }, []);
 
-  const renderCommand = `npx remotion render src/index.ts ${composition} out/wisdom-tower-60s.mp4 --codec h264 --crf 17`;
+  const switchComposition = useCallback((next: CompositionChoice) => {
+    setComposition(next);
+    setCurrentFrame(0);
+    setIsPlaying(false);
+  }, []);
+
+  const outFile =
+    composition === 'UniversitiesPromo'
+      ? 'out/wisdom-tower-46-universities.mp4'
+      : 'out/wisdom-tower-60s.mp4';
+  const renderCommand = `npx remotion render src/index.ts ${composition} ${outFile} --codec h264 --crf 17`;
 
   const copyCommand = useCallback(() => {
     navigator.clipboard?.writeText(renderCommand).catch(() => {});
@@ -126,7 +167,7 @@ export const App: React.FC = () => {
   }, [renderCommand]);
 
   const inputProps = useMemo(() => {
-    if (composition === 'TextPromo') {
+    if (composition === 'UniversitiesPromo' || composition === 'TextPromo') {
       return {
         music: 'avicci.mp3',
         musicVolume: muted ? 0 : musicVolume,
@@ -135,9 +176,17 @@ export const App: React.FC = () => {
     }
     return {
       ...promoProps,
+      music: 'avicci.mp3',
       musicVolume: muted ? 0 : musicVolume,
     };
   }, [composition, muted, musicVolume, sfxVolume]);
+
+  const activeComponent =
+    composition === 'UniversitiesPromo'
+      ? UniversitiesPromo
+      : composition === 'TextPromo'
+      ? TextPromo
+      : Promo;
 
   return (
     <div className="min-h-screen bg-[#06090F] text-slate-100">
@@ -154,15 +203,15 @@ export const App: React.FC = () => {
             </div>
             <div>
               <h1 className="text-sm font-bold tracking-tight text-white sm:text-base">
-                Wisdom Tower Academy · 60s Promo
+                Wisdom Tower Academy · 46 Universities Promo
               </h1>
               <p className="text-xs text-slate-400">
-                Bilingual English & Amharic · Calm iOS Tactile SFX · 1080×1920 @ 30fps
+                90s Fast-Paced Motion · Avicii Soundtrack · Soft iOS SFX · 1080×1920 @ 30fps
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div
               role="tablist"
               aria-label="Composition switcher"
@@ -171,36 +220,41 @@ export const App: React.FC = () => {
               <button
                 type="button"
                 role="tab"
-                aria-selected={composition === 'TextPromo'}
-                onClick={() => {
-                  setComposition('TextPromo');
-                  setCurrentFrame(0);
-                  setIsPlaying(false);
-                }}
+                aria-selected={composition === 'UniversitiesPromo'}
+                onClick={() => switchComposition('UniversitiesPromo')}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  composition === 'TextPromo'
+                  composition === 'UniversitiesPromo'
                     ? 'bg-emerald-600 text-white shadow-sm'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                60s Bilingual Cut
+                90s · 46 Universities
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={composition === 'TextPromo'}
+                onClick={() => switchComposition('TextPromo')}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  composition === 'TextPromo'
+                    ? 'bg-blue-600 text-white shadow-sm'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                60s Bilingual
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={composition === 'Promo'}
-                onClick={() => {
-                  setComposition('Promo');
-                  setCurrentFrame(0);
-                  setIsPlaying(false);
-                }}
+                onClick={() => switchComposition('Promo')}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   composition === 'Promo'
-                    ? 'bg-blue-600 text-white shadow-sm'
+                    ? 'bg-slate-600 text-white shadow-sm'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                60s Showcase Cut
+                60s Showcase
               </button>
             </div>
 
@@ -234,9 +288,9 @@ export const App: React.FC = () => {
               <Player
                 key={composition}
                 ref={playerRef}
-                component={(composition === 'TextPromo' ? TextPromo : Promo) as React.FC<any>}
+                component={activeComponent as React.FC<any>}
                 inputProps={inputProps}
-                durationInFrames={DURATION_FRAMES}
+                durationInFrames={totalFrames}
                 fps={FPS}
                 compositionWidth={WIDTH}
                 compositionHeight={HEIGHT}
@@ -274,16 +328,19 @@ export const App: React.FC = () => {
                   <span className="truncate text-slate-200">
                     {String(activeScene.index).padStart(2, '0')} · {activeScene.labelEn}
                   </span>
-                  <span className="shrink-0 whitespace-nowrap font-mono tabular-nums text-slate-300">
-                    {formatTimecode(currentFrame)} / 01:00.00
+                  <span
+                    data-testid="timecode-readout"
+                    className="shrink-0 whitespace-nowrap font-mono tabular-nums text-slate-300"
+                  >
+                    {formatClock(currentFrame)} / {formatClock(totalFrames)}
                   </span>
                 </div>
                 <input
                   type="range"
                   aria-label="Scrub video timeline"
                   min={0}
-                  max={DURATION_FRAMES - 1}
-                  value={currentFrame}
+                  max={totalFrames - 1}
+                  value={Math.min(currentFrame, totalFrames - 1)}
                   onChange={(e) => jumpToFrame(Number(e.target.value))}
                   className="mt-2 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-slate-800 accent-emerald-500"
                 />
@@ -301,42 +358,47 @@ export const App: React.FC = () => {
           </div>
         </section>
 
-        {/* Right Column: Scene Navigator, Audio Mixer, iOS SFX Audition */}
+        {/* Right Column: Scene Navigator, Audio Mixer, SFX Audition, 46-University Roster */}
         <section className="flex flex-col gap-5">
           {/* Scene Chapters */}
           <div className="rounded-2xl border border-slate-800 bg-[#0C121D] p-5">
-            <div className="mb-3.5 flex items-center justify-between">
+            <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-sm font-bold text-white">60-Second Scene Storyboard</h2>
+                <h2 className="text-sm font-bold text-white">
+                  {composition === 'UniversitiesPromo'
+                    ? '90-Second Fast-Paced Storyboard (All 46 Universities)'
+                    : '60-Second Scene Storyboard'}
+                </h2>
                 <p className="text-xs text-slate-400">
-                  Click any chapter to inspect its bilingual typography, iOS UI animations, and dark/light rhythm.
+                  Click any scene to jump directly to its animated frame preview.
                 </p>
               </div>
               <span className="rounded-lg border border-slate-700/70 bg-[#121B2B] px-2.5 py-1 font-mono text-[11px] text-slate-300">
-                9 Scenes · 128 BPM
+                {storyboard.length} Scenes · 128 BPM
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-              {SCENES.map((scene) => {
-                const isActive = composition === 'TextPromo' && activeScene.id === scene.id;
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
+              {storyboard.map((scene) => {
+                const isActive =
+                  composition !== 'Promo' && activeScene.id === scene.id;
                 return (
                   <button
                     key={scene.id}
                     type="button"
                     onClick={() => {
-                      if (composition !== 'TextPromo') setComposition('TextPromo');
+                      if (composition === 'Promo') setComposition('UniversitiesPromo');
                       jumpToFrame(scene.previewFrame);
                     }}
-                    className={`flex flex-col rounded-xl border p-3 text-left transition ${
+                    className={`flex flex-col rounded-xl border p-2.5 text-left transition ${
                       isActive
                         ? 'border-emerald-500/70 bg-emerald-500/12 shadow-[0_0_24px_rgba(16,185,129,0.12)]'
                         : 'border-slate-800 bg-[#0F1625] hover:border-slate-600/70 hover:bg-[#141E32]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-semibold text-slate-400">
-                        {String(scene.index).padStart(2, '0')} · {formatTimecode(scene.from).slice(0, 5)}
+                      <span className="font-mono text-[10px] font-semibold text-slate-400">
+                        {String(scene.index).padStart(2, '0')} · {formatClock(scene.from).slice(0, 5)}
                       </span>
                       <span
                         className={`h-2 w-2 rounded-full ${
@@ -349,8 +411,8 @@ export const App: React.FC = () => {
                         title={`${scene.tone} canvas`}
                       />
                     </div>
-                    <div className="mt-1 text-xs font-bold text-white">{scene.labelEn}</div>
-                    <div className="mt-0.5 text-[11px] text-slate-400">{scene.labelAm}</div>
+                    <div className="mt-1 truncate text-xs font-bold text-white">{scene.labelEn}</div>
+                    <div className="mt-0.5 truncate text-[11px] text-slate-400">{scene.labelAm}</div>
                   </button>
                 );
               })}
@@ -362,14 +424,14 @@ export const App: React.FC = () => {
             <div className="rounded-2xl border border-slate-800 bg-[#0C121D] p-5">
               <div className="mb-4 flex items-center gap-2">
                 <Sliders className="h-4 w-4 text-emerald-400" />
-                <h2 className="text-sm font-bold text-white">Balanced Audio Mix</h2>
+                <h2 className="text-sm font-bold text-white">Avicii + Smooth SFX Mix</h2>
               </div>
 
               <div className="space-y-4">
                 <div>
                   <div className="mb-1.5 flex items-center justify-between text-xs">
                     <label htmlFor="music-vol" className="font-medium text-slate-300">
-                      Background Music Bed
+                      Avicii Background Track (151s MP3)
                     </label>
                     <span className="font-mono text-slate-400">{Math.round(musicVolume * 100)}%</span>
                   </div>
@@ -388,7 +450,7 @@ export const App: React.FC = () => {
                 <div>
                   <div className="mb-1.5 flex items-center justify-between text-xs">
                     <label htmlFor="sfx-vol" className="font-medium text-slate-300">
-                      Calm iOS Tactile SFX
+                      Calm iOS Tactile SFX (No Trumpets)
                     </label>
                     <span className="font-mono text-slate-400">{Math.round(sfxVolume * 100)}%</span>
                   </div>
@@ -405,45 +467,41 @@ export const App: React.FC = () => {
                 </div>
               </div>
 
-              {/* Palette swatch reference */}
               <div className="mt-5 border-t border-slate-800/80 pt-4">
                 <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                  <Sparkles className="h-3.5 w-3.5 text-blue-400" />
-                  <span>Premium Palette · Zero Yellow / Zero Cyan</span>
+                  <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>Promo Story Highlights</span>
                 </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  {[
-                    {hex: '#06090F', name: 'Obsidian'},
-                    {hex: '#FFFFFF', name: 'White'},
-                    {hex: '#CBD5E1', name: 'Silver'},
-                    {hex: '#10B981', name: 'Emerald'},
-                    {hex: '#2563EB', name: 'Royal Blue'},
-                  ].map((sw) => (
-                    <div
-                      key={sw.hex}
-                      className="flex items-center gap-1.5 rounded-lg border border-slate-800 bg-[#0F1625] px-2 py-1"
-                    >
-                      <span
-                        className="h-3 w-3 rounded-full border border-white/20"
-                        style={{backgroundColor: sw.hex}}
-                      />
-                      <span className="text-[11px] text-slate-300">{sw.name}</span>
-                    </div>
-                  ))}
+                <div className="flex flex-wrap gap-2 text-[11px] text-slate-300">
+                  <span className="rounded-lg border border-slate-800 bg-[#0F1625] px-2.5 py-1">
+                    46 University Crests
+                  </span>
+                  <span className="rounded-lg border border-slate-800 bg-[#0F1625] px-2.5 py-1">
+                    All Past Year Exams
+                  </span>
+                  <span className="rounded-lg border border-slate-800 bg-[#0F1625] px-2.5 py-1">
+                    Free Trial Open
+                  </span>
+                  <span className="rounded-lg border border-slate-800 bg-[#0F1625] px-2.5 py-1">
+                    Heavy Promo Discount
+                  </span>
                 </div>
               </div>
             </div>
 
             <div className="rounded-2xl border border-slate-800 bg-[#0C121D] p-5">
               <div className="mb-3.5">
-                <h2 className="text-sm font-bold text-white">iOS Tactile Sound Kit Audition</h2>
+                <h2 className="text-sm font-bold text-white">Non-Disturbing SFX Audition</h2>
                 <p className="text-xs text-slate-400">
-                  Tap any sound to test — band-limited below 1.7 kHz with zero brassy synths or piercing notes.
+                  Tap any sound to preview — band-limited under 1.7 kHz with zero loud trumpets or harsh horns.
                 </p>
               </div>
               <SoundAudition />
             </div>
           </div>
+
+          {/* Interactive Roster of All 46 Uploaded Universities */}
+          <UniversityRosterPanel />
         </section>
       </main>
     </div>

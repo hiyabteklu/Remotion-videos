@@ -7,7 +7,7 @@
     "build": "vite build",
     "lint": "tsc --noEmit",
     "sfx": "node scripts/make-sfx.js",
-    "render": "npx remotion render src/index.ts TextPromo out/video.mp4 --codec h264 --crf 17",
+    "render": "npx remotion render src/index.ts UniversitiesPromo out/wisdom-tower-46-universities.mp4 --codec h264 --crf 17",
     "postinstall": "node scripts/make-sfx.js"
   },
   "dependencies": {
