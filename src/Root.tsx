@@ -6,6 +6,8 @@ import {TextPromo} from './TextPromo';
 import {UniversitiesPromo} from './UniversitiesPromo';
 import props from '../props.json';
 
+const uniProps = {music: 'avicci.mp3', musicVolume: 0.12, sfxVolume: 1.0} as any;
+
 export const Root = () => (
   <>
     {/* 2700 frames @ 60fps = 45s (same animation frames as before, played 2x faster) */}
@@ -16,7 +18,17 @@ export const Root = () => (
       fps={60}
       width={1080}
       height={1920}
-      defaultProps={{music: 'avicci.mp3', musicVolume: 0.12, sfxVolume: 1.0} as any}
+      defaultProps={uniProps}
+    />
+    {/* Alias: the GitHub workflow defaults to "Reel", so "Reel" now renders the 46-universities promo. */}
+    <Composition
+      id="Reel"
+      component={UniversitiesPromo as any}
+      durationInFrames={2700}
+      fps={60}
+      width={1080}
+      height={1920}
+      defaultProps={uniProps}
     />
     <Composition
       id="TextPromo"
@@ -42,8 +54,9 @@ export const Root = () => (
         ),
       })}
     />
+    {/* The previous 12s reel, kept under a new name. */}
     <Composition
-      id="Reel"
+      id="OldReel"
       component={Reel as any}
       durationInFrames={360}
       fps={30}
