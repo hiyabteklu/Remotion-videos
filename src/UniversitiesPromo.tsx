@@ -1,30 +1,20 @@
-// 90-second fast-paced promotional video featuring ALL 46 Ethiopian university logos
-// for Wisdom Tower Academy — Past Year Exams, Free Trial, and Heavy Promotional Discount.
-// Audio: Avicii background music bed + calm, band-limited iOS tactile UI SFX (zero trumpets).
+// Wisdom Tower Academy: all-46-universities promo. 2700 frames @ 60fps = 45s.
+// Galaxy background, quiet Avicii bed, tight UI SFX, no sparkles / check marks / progress bars.
 import React from 'react';
-import {AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Easing, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Sfx} from './Sfx';
-import {PALETTE} from './textpromo/theme';
-import {SceneShell} from './textpromo/fx';
 import {UNI_CUES, UNI_HITS} from './universities/cues';
 import {UNI_DURATION_FRAMES, UNI_SCENE_BY_ID} from './universities/timeline';
+import {Galaxy} from './universities/Galaxy';
 import {
   UniBrandScene,
   UniHookScene,
   UniSpotlightScene,
   UniWallScene,
 } from './universities/scenes/UniOpeningScenes';
-import {
-  UniLifeSaversScene,
-  UniVaultScene,
-  UniWaveOneScene,
-  UniWaveTwoScene,
-} from './universities/scenes/UniRosterAndAppScenes';
-import {
-  UniCtaScene,
-  UniDiscountScene,
-  UniFreeTrialScene,
-} from './universities/scenes/UniClosingScenes';
+import {UniVaultScene, UniWaveTwoScene} from './universities/scenes/UniRosterAndAppScenes';
+import {UniCtaScene, UniFreeTrialScene} from './universities/scenes/UniClosingScenes';
+import {UniDiscountScene, UniLifeSaversScene, UniWaveOneScene} from './universities/scenes/UniDarkScenes';
 
 export interface UniversitiesPromoProps {
   music?: string;
@@ -32,130 +22,120 @@ export interface UniversitiesPromoProps {
   sfxVolume?: number;
 }
 
+const CLAMP = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
+
+// Hides leftover sparkle + green check icons and the spotlight progress hairline.
+const CLEAN_CSS = `
+[class*="lucide-sparkles"],[class*="lucide-circle-check"],[class*="lucide-check-circle"]{display:none !important}
+div[style*="height: 8px"][style*="overflow: hidden"]{display:none !important}
+`;
+
 const microImpulse = (f: number) => {
   let y = 0;
   let scale = 0;
   for (const [hitFrame, amp] of UNI_HITS) {
     const d = f - hitFrame;
-    if (d >= 0 && d < 8) {
-      const k = 1 - d / 8;
-      y += Math.sin(d * 1.35) * amp * k * 0.4;
+    if (d >= 0 && d < 12) {
+      const k = 1 - d / 12;
+      y += Math.sin(d * 0.9) * amp * k * 0.4;
       scale = Math.max(scale, 0.0035 * k);
     }
   }
   return {y, scale};
 };
 
+// Transparent scene shell: quick enter, quick exit, no backdrop (the galaxy stays put underneath).
+const Shell = ({
+  from,
+  to,
+  kind,
+  children,
+}: {
+  from: number;
+  to: number;
+  kind: 'rise' | 'slide' | 'zoom';
+  children: React.ReactNode;
+}) => {
+  const f = useCurrentFrame();
+  if (f < from || f > to) return null;
+  const inP =
+    from === 0
+      ? 1
+      : interpolate(f, [from, from + 10], [0, 1], {...CLAMP, easing: Easing.bezier(0.16, 1, 0.3, 1)});
+  const outP = interpolate(f, [to - 6, to], [0, 1], CLAMP);
+  const transform =
+    kind === 'rise'
+      ? `translateY(${(1 - inP) * 60}px)`
+      : kind === 'slide'
+      ? `translateX(${(1 - inP) * 70}px)`
+      : `scale(${0.94 + 0.06 * inP})`;
+  return (
+    <AbsoluteFill style={{opacity: Math.min(1, inP * 1.5) * (1 - outP), transform}}>{children}</AbsoluteFill>
+  );
+};
+
 export const UniversitiesPromo: React.FC<UniversitiesPromoProps> = ({
   music = 'avicci.mp3',
-  musicVolume = 0.38,
-  sfxVolume = 0.9,
+  musicVolume = 0.12,
+  sfxVolume = 1.0,
 }) => {
   const f = useCurrentFrame();
   const imp = microImpulse(f);
-
-  const s1 = UNI_SCENE_BY_ID.uni_hook;
-  const s2 = UNI_SCENE_BY_ID.uni_brand;
-  const s3 = UNI_SCENE_BY_ID.uni_wall;
-  const s4 = UNI_SCENE_BY_ID.uni_spotlight;
-  const s5 = UNI_SCENE_BY_ID.uni_wave1;
-  const s6 = UNI_SCENE_BY_ID.uni_wave2;
-  const s7 = UNI_SCENE_BY_ID.uni_vault;
-  const s8 = UNI_SCENE_BY_ID.uni_lifesavers;
-  const s9 = UNI_SCENE_BY_ID.uni_trial;
-  const s10 = UNI_SCENE_BY_ID.uni_discount;
-  const s11 = UNI_SCENE_BY_ID.uni_cta;
-
-  const isLightFrame =
-    (f >= s3.from && f < s3.to) ||
-    (f >= s5.from && f < s5.to) ||
-    (f >= s8.from && f < s8.to) ||
-    (f >= s10.from && f < s10.to);
+  const S = UNI_SCENE_BY_ID;
 
   return (
-    <AbsoluteFill style={{background: PALETTE.obsidian, overflow: 'hidden'}}>
-      <AbsoluteFill
-        style={{
-          transform: `translateY(${imp.y}px) scale(${1 + imp.scale})`,
-        }}
-      >
-        <SceneShell from={s1.from} to={s1.to} tone={s1.tone} accent={s1.accent} transition="fade">
+    <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+      <style>{CLEAN_CSS}</style>
+      <Galaxy />
+
+      <AbsoluteFill style={{transform: `translateY(${imp.y}px) scale(${1 + imp.scale})`}}>
+        <Shell from={S.uni_hook.from} to={S.uni_hook.to} kind="zoom">
           <UniHookScene />
-        </SceneShell>
-        <SceneShell from={s2.from} to={s2.to} tone={s2.tone} accent={s2.accent} transition="iris">
+        </Shell>
+        <Shell from={S.uni_brand.from} to={S.uni_brand.to} kind="zoom">
           <UniBrandScene />
-        </SceneShell>
-        <SceneShell from={s3.from} to={s3.to} tone={s3.tone} accent={s3.accent} transition="rise">
+        </Shell>
+        <Shell from={S.uni_wall.from} to={S.uni_wall.to} kind="rise">
           <UniWallScene />
-        </SceneShell>
-        <SceneShell from={s4.from} to={s4.to} tone={s4.tone} accent={s4.accent} transition="slide">
+        </Shell>
+        <Shell from={S.uni_spotlight.from} to={S.uni_spotlight.to} kind="slide">
           <UniSpotlightScene />
-        </SceneShell>
-        <SceneShell from={s5.from} to={s5.to} tone={s5.tone} accent={s5.accent} transition="rise">
+        </Shell>
+        <Shell from={S.uni_wave1.from} to={S.uni_wave1.to} kind="rise">
           <UniWaveOneScene />
-        </SceneShell>
-        <SceneShell from={s6.from} to={s6.to} tone={s6.tone} accent={s6.accent} transition="slide">
+        </Shell>
+        <Shell from={S.uni_wave2.from} to={S.uni_wave2.to} kind="slide">
           <UniWaveTwoScene />
-        </SceneShell>
-        <SceneShell from={s7.from} to={s7.to} tone={s7.tone} accent={s7.accent} transition="iris">
+        </Shell>
+        <Shell from={S.uni_vault.from} to={S.uni_vault.to} kind="zoom">
           <UniVaultScene />
-        </SceneShell>
-        <SceneShell from={s8.from} to={s8.to} tone={s8.tone} accent={s8.accent} transition="rise">
+        </Shell>
+        <Shell from={S.uni_lifesavers.from} to={S.uni_lifesavers.to} kind="rise">
           <UniLifeSaversScene />
-        </SceneShell>
-        <SceneShell from={s9.from} to={s9.to} tone={s9.tone} accent={s9.accent} transition="iris">
+        </Shell>
+        <Shell from={S.uni_trial.from} to={S.uni_trial.to} kind="zoom">
           <UniFreeTrialScene />
-        </SceneShell>
-        <SceneShell from={s10.from} to={s10.to} tone={s10.tone} accent={s10.accent} transition="rise">
+        </Shell>
+        <Shell from={S.uni_discount.from} to={S.uni_discount.to} kind="rise">
           <UniDiscountScene />
-        </SceneShell>
-        <SceneShell from={s11.from} to={s11.to} tone={s11.tone} accent={s11.accent} transition="iris">
+        </Shell>
+        <Shell from={S.uni_cta.from} to={S.uni_cta.to} kind="zoom">
           <UniCtaScene />
-        </SceneShell>
+        </Shell>
       </AbsoluteFill>
 
-      {/* Top hairline progress indicator */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 56,
-          left: 56,
-          right: 56,
-          height: 5,
-          borderRadius: 999,
-          background: isLightFrame ? 'rgba(15, 23, 42, 0.12)' : 'rgba(203, 213, 225, 0.16)',
-          overflow: 'hidden',
-        }}
-      >
-        <div
-          style={{
-            height: '100%',
-            width: `${(f / UNI_DURATION_FRAMES) * 100}%`,
-            borderRadius: 999,
-            background: `linear-gradient(90deg, ${PALETTE.royalBlue}, ${PALETTE.emerald})`,
-          }}
-        />
-      </div>
-
-      {/* Smooth non-disturbing iOS tactile UI SFX layer (strictly zero trumpets) */}
       {sfxVolume > 0
         ? UNI_CUES.map(([name, at, volume], i) => (
-            <Sfx key={`${name}-${at}-${i}`} name={name} at={at} volume={volume * sfxVolume} />
+            <Sfx key={`${name}-${at}-${i}`} name={name} at={at} volume={volume * sfxVolume} durationInFrames={90} />
           ))
         : null}
 
-      {/* Continuous 90s Avicii background music bed (public/avicci.mp3 is 151.2s, zero loop) */}
       {music && musicVolume > 0 ? (
         <Audio
           src={staticFile(music)}
-          startFrom={45}
+          startFrom={90}
           volume={(fr) =>
-            interpolate(
-              fr,
-              [0, 24, UNI_DURATION_FRAMES - 84, UNI_DURATION_FRAMES],
-              [0, musicVolume, musicVolume, 0],
-              {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}
-            )
+            interpolate(fr, [0, 30, UNI_DURATION_FRAMES - 150, UNI_DURATION_FRAMES], [0, musicVolume, musicVolume, 0], CLAMP)
           }
         />
       ) : null}

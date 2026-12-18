@@ -8,14 +8,15 @@ import props from '../props.json';
 
 export const Root = () => (
   <>
+    {/* 2700 frames @ 60fps = 45s (same animation frames as before, played 2x faster) */}
     <Composition
       id="UniversitiesPromo"
       component={UniversitiesPromo as any}
       durationInFrames={2700}
-      fps={30}
+      fps={60}
       width={1080}
       height={1920}
-      defaultProps={{music: 'avicci.mp3', musicVolume: 0.38, sfxVolume: 0.9} as any}
+      defaultProps={{music: 'avicci.mp3', musicVolume: 0.12, sfxVolume: 1.0} as any}
     />
     <Composition
       id="TextPromo"
