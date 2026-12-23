@@ -1,0 +1,432 @@
+{
+  "slide": 7,
+  "width": 1920,
+  "height": 1080,
+  "emuWidth": 12191695,
+  "emuHeight": 6858000,
+  "buildCount": 9,
+  "builds": [
+    {
+      "index": 0,
+      "delayMs": 0,
+      "image": "lessons/signals2/slide07/build-00.png",
+      "newlyRevealedSpids": [],
+      "revealedSpids": [],
+      "label": "Base slide"
+    },
+    {
+      "index": 1,
+      "delayMs": 900,
+      "image": "lessons/signals2/slide07/build-01.png",
+      "newlyRevealedSpids": [
+        "5"
+      ],
+      "revealedSpids": [
+        "5"
+      ],
+      "label": "Picture 4"
+    },
+    {
+      "index": 2,
+      "delayMs": 1350,
+      "image": "lessons/signals2/slide07/build-02.png",
+      "newlyRevealedSpids": [
+        "6"
+      ],
+      "revealedSpids": [
+        "5",
+        "6"
+      ],
+      "label": "Picture 5"
+    },
+    {
+      "index": 3,
+      "delayMs": 1800,
+      "image": "lessons/signals2/slide07/build-03.png",
+      "newlyRevealedSpids": [
+        "7"
+      ],
+      "revealedSpids": [
+        "5",
+        "6",
+        "7"
+      ],
+      "label": "Picture 6"
+    },
+    {
+      "index": 4,
+      "delayMs": 2250,
+      "image": "lessons/signals2/slide07/build-04.png",
+      "newlyRevealedSpids": [
+        "8"
+      ],
+      "revealedSpids": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "label": "Both poles are real, distinct and in the left half-plane: the system is stable."
+    },
+    {
+      "index": 5,
+      "delayMs": 2650,
+      "image": "lessons/signals2/slide07/build-05.png",
+      "newlyRevealedSpids": [
+        "13"
+      ],
+      "revealedSpids": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "13"
+      ],
+      "label": "×"
+    },
+    {
+      "index": 6,
+      "delayMs": 3100,
+      "image": "lessons/signals2/slide07/build-06.png",
+      "newlyRevealedSpids": [
+        "14"
+      ],
+      "revealedSpids": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "13",
+        "14"
+      ],
+      "label": "−1127"
+    },
+    {
+      "index": 7,
+      "delayMs": 3500,
+      "image": "lessons/signals2/slide07/build-07.png",
+      "newlyRevealedSpids": [
+        "15"
+      ],
+      "revealedSpids": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "13",
+        "14",
+        "15"
+      ],
+      "label": "×"
+    },
+    {
+      "index": 8,
+      "delayMs": 3950,
+      "image": "lessons/signals2/slide07/build-08.png",
+      "newlyRevealedSpids": [
+        "16"
+      ],
+      "revealedSpids": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "label": "−8873"
+    }
+  ],
+  "shapes": [
+    {
+      "id": "2",
+      "name": "!!orb",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 1238.4,
+        "y": -288.0,
+        "w": 936.0,
+        "h": 936.0
+      },
+      "emu": {
+        "x": 7863840,
+        "y": -1828800,
+        "w": 5943600,
+        "h": 5943600
+      }
+    },
+    {
+      "id": "3",
+      "name": "!!badge",
+      "kind": "shape",
+      "text": "2",
+      "bbox": {
+        "x": 86.4,
+        "y": 57.6,
+        "w": 103.7,
+        "h": 103.7
+      },
+      "emu": {
+        "x": 548640,
+        "y": 365760,
+        "w": 658368,
+        "h": 658368
+      }
+    },
+    {
+      "id": "2",
+      "name": "!!title",
+      "kind": "shape",
+      "text": "Poles of the system",
+      "bbox": {
+        "x": 223.2,
+        "y": 60.5,
+        "w": 1584.0,
+        "h": 93.6
+      },
+      "emu": {
+        "x": 1417320,
+        "y": 384048,
+        "w": 10058400,
+        "h": 594360
+      }
+    },
+    {
+      "id": "4",
+      "name": "TextBox 3",
+      "kind": "shape",
+      "text": "c) Determine the poles of the transfer function.",
+      "bbox": {
+        "x": 223.2,
+        "y": 161.3,
+        "w": 1612.8,
+        "h": 86.4
+      },
+      "emu": {
+        "x": 1417320,
+        "y": 1024128,
+        "w": 10241280,
+        "h": 548640
+      }
+    },
+    {
+      "id": "5",
+      "name": "Picture 4",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 86.4,
+        "y": 302.4,
+        "w": 370.0,
+        "h": 62.6
+      },
+      "emu": {
+        "x": 548640,
+        "y": 1920240,
+        "w": 2349397,
+        "h": 397716
+      }
+    },
+    {
+      "id": "6",
+      "name": "Picture 5",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 86.4,
+        "y": 422.6,
+        "w": 407.4,
+        "h": 52.3
+      },
+      "emu": {
+        "x": 548640,
+        "y": 2683716,
+        "w": 2587207,
+        "h": 332113
+      }
+    },
+    {
+      "id": "7",
+      "name": "Picture 6",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 86.4,
+        "y": 532.5,
+        "w": 623.8,
+        "h": 56.8
+      },
+      "emu": {
+        "x": 548640,
+        "y": 3381590,
+        "w": 3960763,
+        "h": 360814
+      }
+    },
+    {
+      "id": "8",
+      "name": "TextBox 7",
+      "kind": "shape",
+      "text": "Both poles are real, distinct and in the left half-plane: the system is stable.",
+      "bbox": {
+        "x": 86.4,
+        "y": 647.0,
+        "w": 777.6,
+        "h": 92.2
+      },
+      "emu": {
+        "x": 548640,
+        "y": 4108165,
+        "w": 4937760,
+        "h": 585216
+      }
+    },
+    {
+      "id": "9",
+      "name": "!!xaxis",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 964.8,
+        "y": 619.2,
+        "w": 849.6,
+        "h": 0.0
+      },
+      "emu": {
+        "x": 6126480,
+        "y": 3931920,
+        "w": 5394960,
+        "h": 0
+      }
+    },
+    {
+      "id": "10",
+      "name": "!!yaxis",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 1703.6,
+        "y": 345.6,
+        "w": 0.0,
+        "h": 547.2
+      },
+      "emu": {
+        "x": 10817749,
+        "y": 2194560,
+        "w": 0,
+        "h": 3474719
+      }
+    },
+    {
+      "id": "11",
+      "name": "TextBox 10",
+      "kind": "shape",
+      "text": "σ",
+      "bbox": {
+        "x": 1454.4,
+        "y": 941.8,
+        "w": 360.0,
+        "h": 43.2
+      },
+      "emu": {
+        "x": 9235440,
+        "y": 5980175,
+        "w": 2286000,
+        "h": 274320
+      }
+    },
+    {
+      "id": "12",
+      "name": "TextBox 11",
+      "kind": "shape",
+      "text": "jω",
+      "bbox": {
+        "x": 1674.8,
+        "y": 290.9,
+        "w": 432.0,
+        "h": 43.2
+      },
+      "emu": {
+        "x": 10634869,
+        "y": 1847088,
+        "w": 2743200,
+        "h": 274320
+      }
+    },
+    {
+      "id": "13",
+      "name": "TextBox 12",
+      "kind": "shape",
+      "text": "×",
+      "bbox": {
+        "x": 1562.8,
+        "y": 554.4,
+        "w": 115.2,
+        "h": 115.2
+      },
+      "emu": {
+        "x": 9923274,
+        "y": 3520439,
+        "w": 731520,
+        "h": 731520
+      }
+    },
+    {
+      "id": "14",
+      "name": "TextBox 13",
+      "kind": "shape",
+      "text": "−1127",
+      "bbox": {
+        "x": 1534.0,
+        "y": 669.6,
+        "w": 172.8,
+        "h": 43.2
+      },
+      "emu": {
+        "x": 9740394,
+        "y": 4251959,
+        "w": 1097280,
+        "h": 274320
+      }
+    },
+    {
+      "id": "15",
+      "name": "TextBox 14",
+      "kind": "shape",
+      "text": "×",
+      "bbox": {
+        "x": 990.5,
+        "y": 554.4,
+        "w": 115.2,
+        "h": 115.2
+      },
+      "emu": {
+        "x": 6289435,
+        "y": 3520439,
+        "w": 731520,
+        "h": 731520
+      }
+    },
+    {
+      "id": "16",
+      "name": "TextBox 15",
+      "kind": "shape",
+      "text": "−8873",
+      "bbox": {
+        "x": 961.7,
+        "y": 669.6,
+        "w": 172.8,
+        "h": 43.2
+      },
+      "emu": {
+        "x": 6106555,
+        "y": 4251959,
+        "w": 1097280,
+        "h": 274320
+      }
+    }
+  ]
+}

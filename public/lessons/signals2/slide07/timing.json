@@ -1,0 +1,84 @@
+{
+  "slide": 7,
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "hasAudio": false,
+  "leadInSec": 0.4,
+  "tailOutSec": 0.7,
+  "totalDurationSec": 104.806,
+  "generatedAt": "2026-12-23T12:41:51.587Z",
+  "lines": [
+    {
+      "id": "7.1",
+      "hash": "739b830788d32719fa5c36091afb96fa0a3adbfcca8382dd8aaaba55423e130c",
+      "audioFile": null,
+      "startSec": 0.4,
+      "durationSec": 9.842,
+      "pauseAfterSec": 0.3,
+      "cached": false
+    },
+    {
+      "id": "7.2",
+      "hash": "ce2d7f2ede47d50b2df31f7e670f03ba96df45c71b6f5da1d39ea7a94cf39266",
+      "audioFile": null,
+      "startSec": 10.542,
+      "durationSec": 7.469,
+      "pauseAfterSec": 0.8,
+      "cached": false
+    },
+    {
+      "id": "7.3",
+      "hash": "fb863ba45b8c7c12911b773e768c1f38d39bdffd9c2c1b536500bdde452f3ec2",
+      "audioFile": null,
+      "startSec": 18.811,
+      "durationSec": 17.299,
+      "pauseAfterSec": 0.25,
+      "cached": false
+    },
+    {
+      "id": "7.4",
+      "hash": "64c4766d359f6bc410d1c70389097a734c5fb6f1fc227bfda36e7e009bd749d5",
+      "audioFile": null,
+      "startSec": 36.36,
+      "durationSec": 8.486,
+      "pauseAfterSec": 0.3,
+      "cached": false
+    },
+    {
+      "id": "7.5",
+      "hash": "ca87efde7eca7d623f5f97a937215f864aac305a63fa69647f9d28c7ca78a791",
+      "audioFile": null,
+      "startSec": 45.146,
+      "durationSec": 9.503,
+      "pauseAfterSec": 0.28,
+      "cached": false
+    },
+    {
+      "id": "7.6",
+      "hash": "2c23262723665548d2d65294e24fd7a3868e7edd32c40063830bd5c6aad5d57b",
+      "audioFile": null,
+      "startSec": 54.929,
+      "durationSec": 14.926,
+      "pauseAfterSec": 0.32,
+      "cached": false
+    },
+    {
+      "id": "7.7",
+      "hash": "14ed49a509e4bb3fa84ebb7c6db9b945e8933a85901262f6cad07c0ae7924b8e",
+      "audioFile": null,
+      "startSec": 70.175,
+      "durationSec": 22.723,
+      "pauseAfterSec": 0.35,
+      "cached": false
+    },
+    {
+      "id": "7.8",
+      "hash": "12961a8507f03c9af868f1c2b2ec0e83799f82b3999a9cf6bb63bf35eb02f742",
+      "audioFile": null,
+      "startSec": 93.248,
+      "durationSec": 10.858,
+      "pauseAfterSec": 0.3,
+      "cached": false
+    }
+  ]
+}

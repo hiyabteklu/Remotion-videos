@@ -1,0 +1,107 @@
+{
+  "slide": 7,
+  "title": "Poles of the system",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "leadInSec": 0.4,
+  "tailOutSec": 0.7,
+  "lines": [
+    {
+      "id": "7.1",
+      "say": "Alright, we have the transfer function — now let's see what controls how this circuit actually behaves. Set the denominator to zero, and we get our characteristic equation.",
+      "style": "energetic, inviting, brisk confident tutor",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "build", "step": 1, "at": 0.56 },
+        { "type": "cursor", "target": "5", "anchorX": 0.82, "anchorY": 0.55, "click": true, "at": 0.5 },
+        { "type": "highlight", "target": "5", "color": "cyan", "at": 0.62, "duration": 0.4 }
+      ]
+    },
+    {
+      "id": "7.2",
+      "say": "Quick check before I touch it: how do you solve a quadratic when the numbers are ten thousand and ten million?",
+      "style": "curious, rising pitch, conversational tutor asking a student",
+      "pauseAfter": 0.8,
+      "actions": [
+        { "type": "circle", "target": "5", "color": "gold", "kind": "underline", "at": 0.35, "duration": 0.65 }
+      ]
+    },
+    {
+      "id": "7.3",
+      "say": "Quadratic formula, of course. <breath> Let's hop onto a scratch pad so it's crystal clear. Plug in one, ten to the fourth, and ten to the seventh. Inside the root, one hundred million minus forty million leaves sixty million, and its square root is right around seventy-seven forty-five point nine seven.",
+      "style": "quick, casual, brisk walkthrough pace",
+      "pauseAfter": 0.25,
+      "actions": [
+        { "type": "boardOpen", "title": "Side work — solving the quadratic", "at": 0.06 },
+        { "type": "write", "tex": "s = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}", "caption": "a = 1,   b = 10⁴,   c = 10⁷", "accent": "cyan", "at": 0.14, "speed": 1.15 },
+        { "type": "write", "tex": "\\sqrt{(10^4)^2 - 4(10^7)} = \\sqrt{6 \\times 10^7} \\approx 7745.97", "accent": "pink", "at": 0.54, "speed": 1.1 }
+      ]
+    },
+    {
+      "id": "7.4",
+      "say": "Careful here: <short pause> divide BOTH terms by two. That's the number one slip on exams — people halve ten thousand and forget the square root.",
+      "style": "serious, emphatic, slightly slower on BOTH",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "write", "tex": "s = \\frac{-10000 \\pm 7745.97}{2} = -5000 \\pm 3872.98", "caption": "Divide BOTH terms by 2", "accent": "gold", "at": 0.08, "speed": 0.88 }
+      ]
+    },
+    {
+      "id": "7.5",
+      "say": "Clean! Let's wipe that off and lock in the answers. Plus gives minus eleven twenty-seven point zero two, and minus gives minus eighty-eight seventy-two point nine eight.",
+      "style": "pleased, confident, crisp tutor energy",
+      "pauseAfter": 0.28,
+      "actions": [
+        { "type": "boardErase", "at": 0.02 },
+        { "type": "boardClose", "at": 0.22 },
+        { "type": "build", "step": 2, "at": 0.28 },
+        { "type": "cursor", "target": "6", "anchorX": 0.65, "anchorY": 0.55, "click": true, "at": 0.28 },
+        { "type": "build", "step": 3, "at": 0.45 },
+        { "type": "highlight", "target": "7", "color": "gold", "at": 0.48, "duration": 0.52 },
+        { "type": "cursor", "target": "7", "anchorX": 0.25, "anchorY": 0.6, "at": 0.52 },
+        { "type": "cursor", "target": "7", "anchorX": 0.78, "anchorY": 0.6, "at": 0.78 }
+      ]
+    },
+    {
+      "id": "7.6",
+      "say": "That tells us immediately that both poles are real, distinct, and safely in the left half-plane — so the system is stable. Now look at the s-plane on the right: here sits minus eleven twenty-seven, and way out left sits minus eighty-eight seventy-three.",
+      "style": "engaging, clear, guiding the eye across the diagram",
+      "pauseAfter": 0.32,
+      "actions": [
+        { "type": "build", "step": 4, "at": 0.1 },
+        { "type": "highlight", "target": "8", "color": "green", "at": 0.14, "duration": 0.42 },
+        { "type": "arrow", "from": [1680, 410], "to": [1310, 410], "color": "green", "curve": -28, "label": "Left Half-Plane = Stable", "at": 0.32, "duration": 0.52 },
+        { "type": "build", "step": 5, "at": 0.56 },
+        { "type": "build", "step": 6, "at": 0.61 },
+        { "type": "cursor", "target": "13", "anchorX": 0.5, "anchorY": 0.5, "click": true, "at": 0.56 },
+        { "type": "circle", "target": "13", "color": "cyan", "kind": "ellipse", "at": 0.62, "duration": 0.34 },
+        { "type": "build", "step": 7, "at": 0.78 },
+        { "type": "build", "step": 8, "at": 0.83 },
+        { "type": "cursor", "target": "15", "anchorX": 0.5, "anchorY": 0.5, "click": true, "at": 0.78 },
+        { "type": "circle", "target": "15", "color": "pink", "kind": "ellipse", "at": 0.84, "duration": 0.3 }
+      ]
+    },
+    {
+      "id": "7.7",
+      "say": "Wait — look what happens if we dial the resistance down. Watch the two poles race toward each other along the real axis. Right at six point three two ohms they collide into a double pole, and below that, they split off vertically into complex conjugates — meaning ringing and overshoot. Dial it back up to ten ohms, and they stay pinned on the real axis.",
+      "style": "energetic, excited discovery, brisk vivid explanation",
+      "pauseAfter": 0.35,
+      "actions": [
+        { "type": "clear", "at": 0.0 },
+        { "type": "plot", "kind": "pole-locus", "mode": "open", "fromValue": 10, "toValue": 2.0, "duration": 0.44, "at": 0.04 },
+        { "type": "plot", "kind": "pole-locus", "mode": "sweep", "fromValue": 2.0, "toValue": 10, "duration": 0.16, "at": 0.72 },
+        { "type": "plot", "kind": "pole-locus", "mode": "close", "at": 0.99 }
+      ]
+    },
+    {
+      "id": "7.8",
+      "say": "So remember that picture: two distinct negative real poles means a rock-solid, overdamped circuit with zero overshoot. Next up, let's plug in j omega and see how it handles different frequencies.",
+      "style": "warm, relaxed, reassuring summary",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "cursor", "target": "8", "anchorX": 0.5, "anchorY": 0.5, "at": 0.15 },
+        { "type": "circle", "target": "8", "color": "green", "kind": "box", "at": 0.25, "duration": 0.65 }
+      ]
+    }
+  ]
+}

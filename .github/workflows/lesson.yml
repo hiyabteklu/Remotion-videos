@@ -1,0 +1,182 @@
+name: Render narrated lesson video
+
+on:
+  workflow_dispatch:
+    inputs:
+      slide:
+        description: Slide number (e.g. 7) or "all"
+        required: true
+        type: string
+        default: "7"
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      slides_json: ${{ steps.plan.outputs.slides_json }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install LibreOffice, Poppler, fonts, and python-pptx
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libreoffice-impress \
+            poppler-utils \
+            fonts-crosextra-carlito \
+            fonts-crosextra-caladea \
+            fonts-liberation \
+            fonts-dejavu \
+            fonts-noto-core
+          pip install --quiet python-pptx pillow
+
+      - name: Restore Gemini TTS audio cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/tts
+          key: gemini-tts-${{ hashFiles('lessons/signals2/*.json', 'scripts/tts.mjs') }}
+          restore-keys: |
+            gemini-tts-
+
+      - name: Export slide builds and bounding-box JSON
+        env:
+          SLIDE_INPUT: ${{ inputs.slide }}
+        run: |
+          python3 scripts/slides.py --pptx Signals_Assignment_2.pptx --out public/lessons/signals2 --slide "$SLIDE_INPUT"
+
+      - name: Generate Gemini TTS narration and timing manifests
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SLIDE_INPUT: ${{ inputs.slide }}
+        run: |
+          node scripts/tts.mjs --slide "$SLIDE_INPUT"
+
+      - name: Compute render matrix
+        id: plan
+        env:
+          SLIDE_INPUT: ${{ inputs.slide }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const raw = process.env.SLIDE_INPUT.trim().toLowerCase();
+            let nums = [];
+            if (raw === "all") {
+              nums = fs.readdirSync("lessons/signals2")
+                .filter(f => /^slide\d{2}\.json$/.test(f))
+                .map(f => Number(f.slice(5, 7)))
+                .sort((a, b) => a - b);
+            } else {
+              nums = raw.split(",").flatMap(p => {
+                p = p.trim();
+                if (p.includes("-")) {
+                  const [a, b] = p.split("-").map(Number);
+                  return Array.from({ length: b - a + 1 }, (_, i) => a + i);
+                }
+                return [Number(p)];
+              }).filter(n => Number.isFinite(n) && n > 0);
+            }
+            const padded = nums.map(n => String(n).padStart(2, "0"));
+            if (!padded.length) throw new Error("No slides selected for matrix.");
+            const json = JSON.stringify(padded);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `slides_json=${json}\n`);
+            console.log("Matrix slides:", json);
+          '
+
+      - name: Upload prepared lesson assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: lesson-prepared-assets
+          path: public/lessons/signals2
+          if-no-files-found: error
+          retention-days: 3
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: true
+      matrix:
+        slide: ${{ fromJson(needs.prepare.outputs.slides_json) }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Download prepared lesson assets
+        uses: actions/download-artifact@v4
+        with:
+          name: lesson-prepared-assets
+          path: public/lessons/signals2
+
+      - name: Install project dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Render slide ${{ matrix.slide }}
+        run: |
+          mkdir -p out/chunks
+          npx remotion render src/index.ts "LessonSlide${{ matrix.slide }}" "out/chunks/slide${{ matrix.slide }}.mp4" --codec h264 --crf 18
+
+      - name: Upload slide chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: lesson-chunk-${{ matrix.slide }}
+          path: out/chunks/slide${{ matrix.slide }}.mp4
+          if-no-files-found: error
+          retention-days: 3
+
+  stitch:
+    needs: [prepare, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Download all slide chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lesson-chunk-*
+          merge-multiple: true
+          path: chunks
+
+      - name: Concatenate MP4 chunks with ffmpeg
+        run: |
+          mkdir -p out
+          ls -1 chunks/slide*.mp4 | sort | sed "s/^/file '/;s/$/'/" > concat.txt
+          cat concat.txt
+          if [ "$(wc -l < concat.txt)" -eq 1 ]; then
+            cp "$(ls -1 chunks/slide*.mp4 | head -n1)" out/Signals_Assignment_2_Lesson.mp4
+          else
+            ffmpeg -y -f concat -safe 0 -i concat.txt -c copy out/Signals_Assignment_2_Lesson.mp4
+          fi
+          ls -lh out/Signals_Assignment_2_Lesson.mp4
+
+      - name: Upload final lesson MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: signals-assignment-2-video
+          path: out/Signals_Assignment_2_Lesson.mp4
+          if-no-files-found: error
+          retention-days: 14
