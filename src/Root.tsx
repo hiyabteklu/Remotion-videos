@@ -4,6 +4,7 @@ import {Promo} from './Promo';
 import {Reel} from './Reel';
 import {TextPromo} from './TextPromo';
 import {UniversitiesPromo} from './UniversitiesPromo';
+import {RlcFrequencyResponse} from './RlcFrequencyResponse';
 import props from '../props.json';
 
 const uniProps = {music: 'avicci.mp3', musicVolume: 0.12, sfxVolume: 1.0} as any;
@@ -11,6 +12,14 @@ const uniProps = {music: 'avicci.mp3', musicVolume: 0.12, sfxVolume: 1.0} as any
 export const Root = () => (
   <>
     {/* 2700 frames @ 60fps = 45s (same animation frames as before, played 2x faster) */}
+    <Composition
+      id="RlcFrequencyResponse"
+      component={RlcFrequencyResponse as any}
+      durationInFrames={2400}
+      fps={30}
+      width={1920}
+      height={1080}
+    />
     <Composition
       id="UniversitiesPromo"
       component={UniversitiesPromo as any}
