@@ -1,0 +1,9 @@
+A series R L C circuit can act as a low pass filter. The input is applied across all three components, and the output is measured across the capacitor. The resistor is ten ohms, the inductor is one millihenry, and the capacitor is one hundred microfarads.
+
+To derive the transfer function, move to the Laplace domain and use the impedance of each component. The capacitor voltage divided by the input voltage gives H of s equals one over L C s squared plus R C s plus one.
+
+Divide the denominator by L C. Now compare it with the standard second order form. The natural angular frequency is one over the square root of L C, which is three thousand one hundred sixty two point two eight radians per second. The damping ratio is one point five eight one one.
+
+Because the damping ratio is greater than one, the system is overdamped. Its poles are approximately minus one thousand one hundred twenty seven and minus eight thousand eight hundred seventy three. Both are real and negative, so the system is stable and its step response does not oscillate.
+
+Finally, replace s with j omega to obtain the frequency response. At low frequencies, the output is close to the input. As frequency increases, the capacitor output becomes smaller. That is the central behaviour of this low pass filter.
