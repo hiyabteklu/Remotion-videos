@@ -1,21 +1,61 @@
-name: Render video
+name: Render educational video
+
 on:
   workflow_dispatch:
     inputs:
       composition:
-        description: Which video to render (Reel or Promo)
-        default: Reel
+        description: Choose the video to render
+        required: true
+        type: choice
+        default: RlcFrequencyResponse
+        options:
+          - RlcFrequencyResponse
+          - UniversitiesPromo
+          - Reel
+          - Promo
+          - TextPromo
+          - OldReel
+
+permissions:
+  contents: read
+
 jobs:
   render:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
-      - run: npx remotion render src/index.ts ${{ inputs.composition }} out/video.mp4
-      - uses: actions/upload-artifact@v4
+
+      - name: Install system voice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng
+
+      - name: Install project dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Generate narration audio
+        run: |
+          mkdir -p public/lessons out
+          espeak-ng -v en-us -s 145 -a 165 -f public/lessons/rlc-narration.txt -w public/lessons/rlc-narration.wav
+          test -s public/lessons/rlc-narration.wav
+
+      - name: Render selected composition
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+        run: |
+          npx remotion render src/index.ts "$COMPOSITION" "out/$COMPOSITION.mp4" --codec h264 --crf 18
+
+      - name: Upload rendered MP4
+        uses: actions/upload-artifact@v4
         with:
-          name: video
-          path: out/video.mp4
+          name: rendered-video-${{ inputs.composition }}
+          path: out/${{ inputs.composition }}.mp4
+          if-no-files-found: error
+          retention-days: 14
