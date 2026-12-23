@@ -1,0 +1,218 @@
+{
+  "slide": 5,
+  "width": 1920,
+  "height": 1080,
+  "emuWidth": 12191695,
+  "emuHeight": 6858000,
+  "buildCount": 5,
+  "builds": [
+    {
+      "index": 0,
+      "delayMs": 0,
+      "image": "lessons/signals2/slide05/build-00.png",
+      "newlyRevealedSpids": [],
+      "revealedSpids": [],
+      "label": "Base slide"
+    },
+    {
+      "index": 1,
+      "delayMs": 900,
+      "image": "lessons/signals2/slide05/build-01.png",
+      "newlyRevealedSpids": [
+        "5"
+      ],
+      "revealedSpids": [
+        "5"
+      ],
+      "label": "Picture 4"
+    },
+    {
+      "index": 2,
+      "delayMs": 1350,
+      "image": "lessons/signals2/slide05/build-02.png",
+      "newlyRevealedSpids": [
+        "6"
+      ],
+      "revealedSpids": [
+        "5",
+        "6"
+      ],
+      "label": "Picture 5"
+    },
+    {
+      "index": 3,
+      "delayMs": 1800,
+      "image": "lessons/signals2/slide05/build-03.png",
+      "newlyRevealedSpids": [
+        "7"
+      ],
+      "revealedSpids": [
+        "5",
+        "6",
+        "7"
+      ],
+      "label": "Taking the Laplace transform with zero initial conditions"
+    },
+    {
+      "index": 4,
+      "delayMs": 2200,
+      "image": "lessons/signals2/slide05/build-04.png",
+      "newlyRevealedSpids": [
+        "8"
+      ],
+      "revealedSpids": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "label": "Picture 7"
+    }
+  ],
+  "shapes": [
+    {
+      "id": "2",
+      "name": "!!orb",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": -288.0,
+        "y": -288.0,
+        "w": 720.0,
+        "h": 720.0
+      },
+      "emu": {
+        "x": -1828800,
+        "y": -1828800,
+        "w": 4572000,
+        "h": 4572000
+      }
+    },
+    {
+      "id": "3",
+      "name": "!!badge",
+      "kind": "shape",
+      "text": "2",
+      "bbox": {
+        "x": 86.4,
+        "y": 57.6,
+        "w": 103.7,
+        "h": 103.7
+      },
+      "emu": {
+        "x": 548640,
+        "y": 365760,
+        "w": 658368,
+        "h": 658368
+      }
+    },
+    {
+      "id": "2",
+      "name": "!!title",
+      "kind": "shape",
+      "text": "Deriving the transfer function",
+      "bbox": {
+        "x": 223.2,
+        "y": 60.5,
+        "w": 1584.0,
+        "h": 93.6
+      },
+      "emu": {
+        "x": 1417320,
+        "y": 384048,
+        "w": 10058400,
+        "h": 594360
+      }
+    },
+    {
+      "id": "4",
+      "name": "TextBox 3",
+      "kind": "shape",
+      "text": "a) Derive the transfer function H(s)=VC(s)/Vin(s).",
+      "bbox": {
+        "x": 223.2,
+        "y": 161.3,
+        "w": 1612.8,
+        "h": 86.4
+      },
+      "emu": {
+        "x": 1417320,
+        "y": 1024128,
+        "w": 10241280,
+        "h": 548640
+      }
+    },
+    {
+      "id": "5",
+      "name": "Picture 4",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 129.6,
+        "y": 280.8,
+        "w": 687.9,
+        "h": 116.2
+      },
+      "emu": {
+        "x": 822960,
+        "y": 1783080,
+        "w": 4367759,
+        "h": 738030
+      }
+    },
+    {
+      "id": "6",
+      "name": "Picture 5",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 129.6,
+        "y": 451.7,
+        "w": 571.6,
+        "h": 124.4
+      },
+      "emu": {
+        "x": 822960,
+        "y": 2868582,
+        "w": 3629729,
+        "h": 789822
+      }
+    },
+    {
+      "id": "7",
+      "name": "TextBox 6",
+      "kind": "shape",
+      "text": "Taking the Laplace transform with zero initial conditions",
+      "bbox": {
+        "x": 129.6,
+        "y": 630.8,
+        "w": 1656.0,
+        "h": 46.1
+      },
+      "emu": {
+        "x": 822960,
+        "y": 4005876,
+        "w": 10515600,
+        "h": 292608
+      }
+    },
+    {
+      "id": "8",
+      "name": "Picture 7",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 129.6,
+        "y": 715.2,
+        "w": 651.1,
+        "h": 130.5
+      },
+      "emu": {
+        "x": 822960,
+        "y": 4541715,
+        "w": 4134697,
+        "h": 828665
+      }
+    }
+  ]
+}

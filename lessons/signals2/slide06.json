@@ -1,0 +1,54 @@
+{
+  "slide": 6,
+  "title": "Standard second-order form",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "leadInSec": 0.4,
+  "tailOutSec": 0.65,
+  "lines": [
+    {
+      "id": "6.1",
+      "say": "To read off omega-n and zeta at a glance, we want a clean coefficient of one sitting in front of s squared. How do we make LC disappear?",
+      "style": "brisk, curious, rising question",
+      "pauseAfter": 0.8,
+      "actions": [
+        { "type": "cursor", "target": "4", "anchorX": 0.3, "anchorY": 0.5, "at": 0.15 }
+      ]
+    },
+    {
+      "id": "6.2",
+      "say": "Divide top and bottom by LC! That flips the denominator into s squared plus R over L times s plus one over LC — which matches the textbook standard second-order template term for term.",
+      "style": "energetic, crisp, satisfying click",
+      "pauseAfter": 0.28,
+      "actions": [
+        { "type": "build", "step": 1, "at": 0.16 },
+        { "type": "highlight", "target": "5", "color": "cyan", "at": 0.22, "duration": 0.72 },
+        { "type": "cursor", "target": "5", "anchorX": 0.72, "anchorY": 0.5, "click": true, "at": 0.36 }
+      ]
+    },
+    {
+      "id": "6.3",
+      "say": "Careful with the powers of ten when we substitute our numbers. L is ten to the minus three, C is ten to the minus four, so LC is ten to the minus seven — flipping it gives ten million!",
+      "style": "serious, slightly slower, emphatic on powers of ten",
+      "pauseAfter": 0.25,
+      "actions": [
+        { "type": "boardOpen", "title": "Side work — substituting R, L, and C", "at": 0.06 },
+        { "type": "write", "tex": "LC = (10^{-3})(10^{-4}) = 10^{-7} \\implies \\frac{1}{LC} = 10^7", "caption": "Check exponents carefully!", "accent": "gold", "at": 0.14, "speed": 1.0 },
+        { "type": "write", "tex": "\\frac{R}{L} = \\frac{10}{10^{-3}} = 10^4", "accent": "pink", "at": 0.56, "speed": 1.05 }
+      ]
+    },
+    {
+      "id": "6.4",
+      "say": "Erase the scratch pad and box our final model: H of s equals ten to the seventh over s squared plus ten to the fourth s plus ten to the seventh.",
+      "style": "pleased, confident, crisp finish",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "boardErase", "at": 0.02 },
+        { "type": "boardClose", "at": 0.22 },
+        { "type": "build", "step": 2, "at": 0.3 },
+        { "type": "circle", "target": "6", "color": "gold", "kind": "box", "at": 0.36, "duration": 0.6 },
+        { "type": "cursor", "target": "6", "anchorX": 0.55, "anchorY": 0.5, "click": true, "at": 0.34 }
+      ]
+    }
+  ]
+}

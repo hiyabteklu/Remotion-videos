@@ -1,0 +1,32 @@
+{
+  "slide": 1,
+  "title": "Assignment No. 2 — Title",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "leadInSec": 0.45,
+  "tailOutSec": 0.7,
+  "lines": [
+    {
+      "id": "1.1",
+      "say": "Hey everyone — welcome to Assignment Two for Signals and Systems at Haramaya University. Today we're taking a single series RLC circuit and unpacking its entire frequency response, step by step.",
+      "style": "warm, energetic, welcoming tutor opening a session",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "build", "step": 1, "at": 0.14 },
+        { "type": "highlight", "target": "3", "color": "cyan", "at": 0.22, "duration": 0.48 },
+        { "type": "build", "step": 2, "at": 0.56 },
+        { "type": "cursor", "target": "4", "anchorX": 0.25, "anchorY": 0.5, "at": 0.58 },
+        { "type": "circle", "target": "4", "color": "pink", "kind": "underline", "at": 0.64, "duration": 0.36 }
+      ]
+    },
+    {
+      "id": "1.2",
+      "say": "By the end, you'll know why some frequencies breeze straight through, why others get crushed, and how the poles tell us the whole story before we even turn it on. Let's jump right in.",
+      "style": "brisk, upbeat, confident invitation",
+      "pauseAfter": 0.35,
+      "actions": [
+        { "type": "cursor", "target": "2", "anchorX": 0.18, "anchorY": 0.5, "at": 0.2 }
+      ]
+    }
+  ]
+}

@@ -6,38 +6,36 @@ import {TextPromo} from './TextPromo';
 import {UniversitiesPromo} from './UniversitiesPromo';
 import {RlcFrequencyResponse} from './RlcFrequencyResponse';
 import {LessonVideo} from './lesson/LessonVideo';
+import {LESSON_SLIDES} from './lesson/registry';
 import {LESSON_FPS, LESSON_HEIGHT, LESSON_WIDTH} from './lesson/timeline';
-import type {LessonSlideScript, SlideMeta, SlideTimingManifest} from './lesson/types';
-import slide07Script from '../lessons/signals2/slide07.json';
-import slide07Meta from '../public/lessons/signals2/slide07/meta.json';
-import slide07Timing from '../public/lessons/signals2/slide07/timing.json';
 import props from '../props.json';
 
 const uniProps = {music: 'avicci.mp3', musicVolume: 0.12, sfxVolume: 1.0} as any;
 
-const lesson07Props = {
-  script: slide07Script as LessonSlideScript,
-  meta: slide07Meta as SlideMeta,
-  manifest: slide07Timing as SlideTimingManifest,
-};
-
 export const Root = () => (
   <>
-    <Composition
-      id="LessonSlide07"
-      component={LessonVideo as any}
-      durationInFrames={Math.max(30, Math.ceil((slide07Timing as SlideTimingManifest).totalDurationSec * LESSON_FPS))}
-      fps={LESSON_FPS}
-      width={LESSON_WIDTH}
-      height={LESSON_HEIGHT}
-      defaultProps={lesson07Props as any}
-      calculateMetadata={({props: p}: any) => {
-        const sec = p?.manifest?.totalDurationSec ?? (slide07Timing as SlideTimingManifest).totalDurationSec;
-        return {
-          durationInFrames: Math.max(30, Math.ceil(sec * LESSON_FPS)),
-        };
-      }}
-    />
+    {LESSON_SLIDES.map((entry) => (
+      <Composition
+        key={entry.id}
+        id={entry.id}
+        component={LessonVideo as any}
+        durationInFrames={Math.max(30, Math.ceil(entry.manifest.totalDurationSec * LESSON_FPS))}
+        fps={LESSON_FPS}
+        width={LESSON_WIDTH}
+        height={LESSON_HEIGHT}
+        defaultProps={{
+          script: entry.script,
+          meta: entry.meta,
+          manifest: entry.manifest,
+        } as any}
+        calculateMetadata={({props: p}: any) => {
+          const sec = p?.manifest?.totalDurationSec ?? entry.manifest.totalDurationSec;
+          return {
+            durationInFrames: Math.max(30, Math.ceil(sec * LESSON_FPS)),
+          };
+        }}
+      />
+    ))}
     {/* 2700 frames @ 60fps = 45s (same animation frames as before, played 2x faster) */}
     <Composition
       id="RlcFrequencyResponse"

@@ -1,0 +1,326 @@
+{
+  "slide": 2,
+  "width": 1920,
+  "height": 1080,
+  "emuWidth": 12191695,
+  "emuHeight": 6858000,
+  "buildCount": 5,
+  "builds": [
+    {
+      "index": 0,
+      "delayMs": 0,
+      "image": "lessons/signals2/slide02/build-00.png",
+      "newlyRevealedSpids": [],
+      "revealedSpids": [],
+      "label": "Base slide"
+    },
+    {
+      "index": 1,
+      "delayMs": 900,
+      "image": "lessons/signals2/slide02/build-01.png",
+      "newlyRevealedSpids": [
+        "5"
+      ],
+      "revealedSpids": [
+        "5"
+      ],
+      "label": "Picture 4"
+    },
+    {
+      "index": 2,
+      "delayMs": 1800,
+      "image": "lessons/signals2/slide02/build-02.png",
+      "newlyRevealedSpids": [
+        "7"
+      ],
+      "revealedSpids": [
+        "5",
+        "7"
+      ],
+      "label": "10 Ω"
+    },
+    {
+      "index": 3,
+      "delayMs": 2250,
+      "image": "lessons/signals2/slide02/build-03.png",
+      "newlyRevealedSpids": [
+        "10"
+      ],
+      "revealedSpids": [
+        "5",
+        "7",
+        "10"
+      ],
+      "label": "1 mH"
+    },
+    {
+      "index": 4,
+      "delayMs": 2700,
+      "image": "lessons/signals2/slide02/build-04.png",
+      "newlyRevealedSpids": [
+        "13"
+      ],
+      "revealedSpids": [
+        "5",
+        "7",
+        "10",
+        "13"
+      ],
+      "label": "100 µF"
+    }
+  ],
+  "shapes": [
+    {
+      "id": "2",
+      "name": "!!orb",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": -360.0,
+        "y": 504.0,
+        "w": 864.0,
+        "h": 864.0
+      },
+      "emu": {
+        "x": -2286000,
+        "y": 3200400,
+        "w": 5486400,
+        "h": 5486400
+      }
+    },
+    {
+      "id": "3",
+      "name": "!!badge",
+      "kind": "shape",
+      "text": "∿",
+      "bbox": {
+        "x": 86.4,
+        "y": 57.6,
+        "w": 103.7,
+        "h": 103.7
+      },
+      "emu": {
+        "x": 548640,
+        "y": 365760,
+        "w": 658368,
+        "h": 658368
+      }
+    },
+    {
+      "id": "2",
+      "name": "!!title",
+      "kind": "shape",
+      "text": "Given circuit",
+      "bbox": {
+        "x": 223.2,
+        "y": 60.5,
+        "w": 1584.0,
+        "h": 93.6
+      },
+      "emu": {
+        "x": 1417320,
+        "y": 384048,
+        "w": 10058400,
+        "h": 594360
+      }
+    },
+    {
+      "id": "4",
+      "name": "TextBox 3",
+      "kind": "shape",
+      "text": "consider a series RLC low-pass filter with the output voltage measured across the capacitor.",
+      "bbox": {
+        "x": 223.2,
+        "y": 161.3,
+        "w": 1612.8,
+        "h": 86.4
+      },
+      "emu": {
+        "x": 1417320,
+        "y": 1024128,
+        "w": 10241280,
+        "h": 548640
+      }
+    },
+    {
+      "id": "5",
+      "name": "Picture 4",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 489.5,
+        "y": 288.0,
+        "w": 921.9,
+        "h": 338.3
+      },
+      "emu": {
+        "x": 3107954,
+        "y": 1828800,
+        "w": 5854171,
+        "h": 2148291
+      }
+    },
+    {
+      "id": "6",
+      "name": "!!c1",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 144.0,
+        "y": 806.4,
+        "w": 504.0,
+        "h": 201.6
+      },
+      "emu": {
+        "x": 914400,
+        "y": 5120640,
+        "w": 3200400,
+        "h": 1280160
+      }
+    },
+    {
+      "id": "7",
+      "name": "TextBox 6",
+      "kind": "shape",
+      "text": "10 Ω",
+      "bbox": {
+        "x": 144.0,
+        "y": 823.7,
+        "w": 504.0,
+        "h": 86.4
+      },
+      "emu": {
+        "x": 914400,
+        "y": 5230368,
+        "w": 3200400,
+        "h": 548640
+      }
+    },
+    {
+      "id": "8",
+      "name": "TextBox 7",
+      "kind": "shape",
+      "text": "Resistance R",
+      "bbox": {
+        "x": 144.0,
+        "y": 936.0,
+        "w": 504.0,
+        "h": 43.2
+      },
+      "emu": {
+        "x": 914400,
+        "y": 5943600,
+        "w": 3200400,
+        "h": 274320
+      }
+    },
+    {
+      "id": "9",
+      "name": "!!c2",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 705.6,
+        "y": 806.4,
+        "w": 504.0,
+        "h": 201.6
+      },
+      "emu": {
+        "x": 4480560,
+        "y": 5120640,
+        "w": 3200400,
+        "h": 1280160
+      }
+    },
+    {
+      "id": "10",
+      "name": "TextBox 9",
+      "kind": "shape",
+      "text": "1 mH",
+      "bbox": {
+        "x": 705.6,
+        "y": 823.7,
+        "w": 504.0,
+        "h": 86.4
+      },
+      "emu": {
+        "x": 4480560,
+        "y": 5230368,
+        "w": 3200400,
+        "h": 548640
+      }
+    },
+    {
+      "id": "11",
+      "name": "TextBox 10",
+      "kind": "shape",
+      "text": "Inductance L",
+      "bbox": {
+        "x": 705.6,
+        "y": 936.0,
+        "w": 504.0,
+        "h": 43.2
+      },
+      "emu": {
+        "x": 4480560,
+        "y": 5943600,
+        "w": 3200400,
+        "h": 274320
+      }
+    },
+    {
+      "id": "12",
+      "name": "!!c3",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 1267.2,
+        "y": 806.4,
+        "w": 504.0,
+        "h": 201.6
+      },
+      "emu": {
+        "x": 8046720,
+        "y": 5120640,
+        "w": 3200400,
+        "h": 1280160
+      }
+    },
+    {
+      "id": "13",
+      "name": "TextBox 12",
+      "kind": "shape",
+      "text": "100 µF",
+      "bbox": {
+        "x": 1267.2,
+        "y": 823.7,
+        "w": 504.0,
+        "h": 86.4
+      },
+      "emu": {
+        "x": 8046720,
+        "y": 5230368,
+        "w": 3200400,
+        "h": 548640
+      }
+    },
+    {
+      "id": "14",
+      "name": "TextBox 13",
+      "kind": "shape",
+      "text": "Capacitance C",
+      "bbox": {
+        "x": 1267.2,
+        "y": 936.0,
+        "w": 504.0,
+        "h": 43.2
+      },
+      "emu": {
+        "x": 8046720,
+        "y": 5943600,
+        "w": 3200400,
+        "h": 274320
+      }
+    }
+  ]
+}

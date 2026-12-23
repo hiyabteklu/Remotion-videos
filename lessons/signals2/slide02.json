@@ -1,0 +1,50 @@
+{
+  "slide": 2,
+  "title": "Given circuit",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "leadInSec": 0.4,
+  "tailOutSec": 0.65,
+  "lines": [
+    {
+      "id": "2.1",
+      "say": "Start with the hardware right in front of us. One resistor, one inductor, one capacitor wired in series — and we're measuring the output voltage across the capacitor.",
+      "style": "clear, crisp, focused walkthrough",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "build", "step": 1, "at": 0.08 },
+        { "type": "cursor", "target": "5", "anchorX": 0.28, "anchorY": 0.15, "click": true, "at": 0.22 },
+        { "type": "cursor", "target": "5", "anchorX": 0.55, "anchorY": 0.15, "at": 0.42 },
+        { "type": "cursor", "target": "5", "anchorX": 0.72, "anchorY": 0.55, "at": 0.62 },
+        { "type": "highlight", "target": "5", "color": "cyan", "at": 0.18, "duration": 0.78 }
+      ]
+    },
+    {
+      "id": "2.2",
+      "say": "Quick intuition check: why does measuring across the capacitor make this a low-pass filter?",
+      "style": "curious, rising pitch, inviting student guess",
+      "pauseAfter": 0.8,
+      "actions": [
+        { "type": "circle", "target": "5", "color": "gold", "kind": "ellipse", "at": 0.35, "duration": 0.6 }
+      ]
+    },
+    {
+      "id": "2.3",
+      "say": "Because at high frequency the capacitor acts like a short circuit, pulling the output down toward zero, while low frequencies pass right through. Lock in these three numbers — we'll use them on every slide: R is ten ohms, L is one millihenry, and C is one hundred microfarads.",
+      "style": "energetic, brisk, confident explanation",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "clear", "at": 0.02 },
+        { "type": "build", "step": 2, "at": 0.62 },
+        { "type": "cursor", "target": "7", "anchorX": 0.5, "anchorY": 0.5, "click": true, "at": 0.62 },
+        { "type": "highlight", "target": "7", "color": "cyan", "at": 0.63, "duration": 0.35 },
+        { "type": "build", "step": 3, "at": 0.74 },
+        { "type": "cursor", "target": "10", "anchorX": 0.5, "anchorY": 0.5, "click": true, "at": 0.74 },
+        { "type": "highlight", "target": "10", "color": "pink", "at": 0.75, "duration": 0.24 },
+        { "type": "build", "step": 4, "at": 0.86 },
+        { "type": "cursor", "target": "13", "anchorX": 0.5, "anchorY": 0.5, "click": true, "at": 0.86 },
+        { "type": "highlight", "target": "13", "color": "gold", "at": 0.87, "duration": 0.14 }
+      ]
+    }
+  ]
+}

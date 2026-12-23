@@ -1,0 +1,31 @@
+{
+  "slide": 15,
+  "title": "Thank you",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "leadInSec": 0.45,
+  "tailOutSec": 0.8,
+  "lines": [
+    {
+      "id": "15.1",
+      "say": "And that wraps up our complete analysis of Assignment Two — from Kirchhoff's law to poles, Bode curves, bandwidth of one hundred seventy-six point five nine hertz, and an overdamped step response.",
+      "style": "warm, relaxed, proud recap",
+      "pauseAfter": 0.32,
+      "actions": [
+        { "type": "build", "step": 1, "at": 0.14 },
+        { "type": "highlight", "target": "3", "color": "cyan", "at": 0.22, "duration": 0.65 }
+      ]
+    },
+    {
+      "id": "15.2",
+      "say": "Thanks for watching! Pause and replay any slide you want to double-check, and bring your questions to class. See you next time.",
+      "style": "warm, friendly, cheerful sign-off",
+      "pauseAfter": 0.4,
+      "actions": [
+        { "type": "build", "step": 2, "at": 0.12 },
+        { "type": "cursor", "target": "4", "anchorX": 0.28, "anchorY": 0.5, "at": 0.18 },
+        { "type": "circle", "target": "4", "color": "gold", "kind": "underline", "at": 0.24, "duration": 0.55 }
+      ]
+    }
+  ]
+}

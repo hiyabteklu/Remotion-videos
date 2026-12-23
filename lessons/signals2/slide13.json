@@ -1,0 +1,60 @@
+{
+  "slide": 13,
+  "title": "Cutoff frequency and bandwidth",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "leadInSec": 0.4,
+  "tailOutSec": 0.65,
+  "lines": [
+    {
+      "id": "13.1",
+      "say": "Next big question: where exactly does our passband end? Because a low-pass filter passes DC straight through, it only has one half-power cutoff frequency — where the gain drops three decibels.",
+      "style": "engaging, clear, setting up the cutoff equation",
+      "pauseAfter": 0.25,
+      "actions": [
+        { "type": "build", "step": 1, "at": 0.24 },
+        { "type": "build", "step": 2, "at": 0.44 },
+        { "type": "highlight", "target": "38", "color": "cyan", "at": 0.46, "duration": 0.5 }
+      ]
+    },
+    {
+      "id": "13.2",
+      "say": "Set the squared magnitude equal to one half, let x equal omega-c over omega-n squared, and expand. Since four zeta squared equals ten, ten minus two gives eight — leaving x squared plus eight x minus one equals zero.",
+      "style": "brisk, clear, confident algebra walkthrough",
+      "pauseAfter": 0.26,
+      "actions": [
+        { "type": "build", "step": 3, "at": 0.1 },
+        { "type": "highlight", "target": "39", "color": "pink", "at": 0.14, "duration": 0.36 },
+        { "type": "build", "step": 4, "at": 0.56 },
+        { "type": "highlight", "target": "40", "color": "gold", "at": 0.6, "duration": 0.36 }
+      ]
+    },
+    {
+      "id": "13.3",
+      "say": "Watch out: the quadratic gives two roots, and one is negative — toss the negative one since x is a square! Keeping the positive root gives x equals point one two three one one.",
+      "style": "serious, emphatic on throwing out the negative root",
+      "pauseAfter": 0.25,
+      "actions": [
+        { "type": "boardOpen", "title": "Side work — positive root for x", "at": 0.06 },
+        { "type": "write", "tex": "x = \\frac{-8 \\pm \\sqrt{64 + 4}}{2} = -4 \\pm \\sqrt{17}", "accent": "cyan", "at": 0.16, "speed": 1.08 },
+        { "type": "write", "tex": "x = \\sqrt{17} - 4 \\approx 0.12311 \\quad (x > 0)", "caption": "Discard negative root −8.123", "accent": "gold", "at": 0.56, "speed": 1.05 },
+        { "type": "boardErase", "at": 0.88 },
+        { "type": "boardClose", "at": 0.96 }
+      ]
+    },
+    {
+      "id": "13.4",
+      "say": "Take the square root, multiply by omega-n, divide by two pi — and both our cutoff frequency and bandwidth land at one hundred seventy-six point five nine hertz!",
+      "style": "pleased, triumphant, crisp result",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "build", "step": 5, "at": 0.2 },
+        { "type": "cursor", "target": "41", "anchorX": 0.55, "anchorY": 0.5, "click": true, "at": 0.22 },
+        { "type": "build", "step": 6, "at": 0.54 },
+        { "type": "circle", "target": "42", "color": "gold", "kind": "box", "at": 0.58, "duration": 0.38 },
+        { "type": "plot", "kind": "bode", "mode": "open", "fromValue": 10, "toValue": 176.59, "rect": { "x": 896, "y": 176, "w": 968, "h": 884 }, "duration": 0.65, "at": 0.2 },
+        { "type": "plot", "kind": "bode", "mode": "close", "at": 0.96 }
+      ]
+    }
+  ]
+}

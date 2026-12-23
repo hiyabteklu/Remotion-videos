@@ -26,8 +26,27 @@ const DEFAULT_VOICE = process.env.GEMINI_TTS_VOICE || "Charon";
 const CACHE_DIR = path.resolve(process.env.TTS_CACHE_DIR || ".cache/tts");
 const LESSONS_DIR = path.resolve("lessons/signals2");
 const PUBLIC_OUT_DIR = path.resolve("public/lessons/signals2");
-const MAX_RETRIES = 6;
+const MAX_RETRIES = 8;
+const PACE_DELAY_MS = Math.max(0, Number(process.env.TTS_DELAY_MS || "450"));
 const API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
+
+function parseRetryAfterMs(headerVal) {
+  if (!headerVal) return null;
+  if (/^\d+(\.\d+)?$/.test(headerVal.trim())) {
+    return Math.ceil(Number(headerVal.trim()) * 1000);
+  }
+  const dateMs = Date.parse(headerVal);
+  if (!Number.isNaN(dateMs)) {
+    return Math.max(1000, dateMs - Date.now());
+  }
+  return null;
+}
+
+function writeFileAtomic(targetPath, bytes) {
+  const tmpPath = `${targetPath}.${process.pid}.tmp`;
+  fs.writeFileSync(tmpPath, bytes);
+  fs.renameSync(tmpPath, targetPath);
+}
 
 function parseArgs(argv) {
   const args = { slide: "7", dryRun: false, force: false };
@@ -123,7 +142,7 @@ function estimateDryRunDurationSec(text) {
 
 /**
  * Call Gemini TTS REST API with speechMetadata.style and prebuilt voice config.
- * Retries cleanly on 429 / transient 5xx with exponential backoff.
+ * Retries cleanly on 429 / transient 5xx with generous exponential backoff.
  */
 async function synthesizeWithGemini({ apiKey, model, voice, text, style }) {
   const url = `${API_BASE}/${encodeURIComponent(model)}:generateContent`;
@@ -191,12 +210,10 @@ async function synthesizeWithGemini({ apiKey, model, voice, text, style }) {
         throw lastError;
       }
 
-      const retryAfterHeader = response.headers.get("retry-after");
-      const retryAfterMs = retryAfterHeader && /^\d+(\.\d+)?$/.test(retryAfterHeader)
-        ? Math.ceil(Number(retryAfterHeader) * 1000)
-        : null;
-      const backoffMs = retryAfterMs ?? Math.min(30000, 1500 * 2 ** (attempt - 1)) + Math.floor(Math.random() * 600);
-      console.warn(`[tts] Rate limit / transient error (${response.status}); retry ${attempt}/${MAX_RETRIES} in ${(backoffMs / 1000).toFixed(1)}s`);
+      const retryAfterMs = parseRetryAfterMs(response.headers.get("retry-after"));
+      const baseWait = Math.min(60000, 2500 * 2 ** (attempt - 1));
+      const backoffMs = retryAfterMs ?? baseWait + Math.floor(Math.random() * 1200);
+      console.warn(`[tts] Rate limit / transient error (${response.status}); waiting ${(backoffMs / 1000).toFixed(1)}s before retry ${attempt}/${MAX_RETRIES}`);
       await sleep(backoffMs);
     } catch (err) {
       lastError = err;
@@ -206,8 +223,8 @@ async function synthesizeWithGemini({ apiKey, model, voice, text, style }) {
       if (err instanceof Error && /^Gemini TTS HTTP 4\d\d:/.test(err.message) && !/^Gemini TTS HTTP 429:/.test(err.message)) {
         throw err;
       }
-      const backoffMs = Math.min(30000, 1500 * 2 ** (attempt - 1));
-      console.warn(`[tts] Request error (${err.message}); retry ${attempt}/${MAX_RETRIES} in ${(backoffMs / 1000).toFixed(1)}s`);
+      const backoffMs = Math.min(60000, 2500 * 2 ** (attempt - 1)) + Math.floor(Math.random() * 1000);
+      console.warn(`[tts] Request error (${err.message}); waiting ${(backoffMs / 1000).toFixed(1)}s before retry ${attempt}/${MAX_RETRIES}`);
       await sleep(backoffMs);
     }
   }
@@ -300,9 +317,12 @@ async function processSlideFile(filePath, { apiKey, dryRun, force }) {
           text: line.say,
           style: line.style,
         });
-        fs.writeFileSync(cacheFile, wavBytes);
+        writeFileAtomic(cacheFile, wavBytes);
+        if (PACE_DELAY_MS > 0) {
+          await sleep(PACE_DELAY_MS);
+        }
       }
-      fs.writeFileSync(outFilePath, wavBytes);
+      writeFileAtomic(outFilePath, wavBytes);
       durationSec = Number(measureWavDurationSec(wavBytes).toFixed(4));
       console.log(`[tts] ready      ${line.id}: ${durationSec.toFixed(2)}s (cached=${cached})`);
     }

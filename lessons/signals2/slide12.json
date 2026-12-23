@@ -1,0 +1,60 @@
+{
+  "slide": 12,
+  "title": "Frequency, damping and quality factor",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "leadInSec": 0.4,
+  "tailOutSec": 0.65,
+  "lines": [
+    {
+      "id": "12.1",
+      "say": "Three headline numbers summarize the entire personality of any second-order filter. First, natural angular frequency omega-n: one over root LC lands at three thousand one hundred sixty-two point two eight radians per second.",
+      "style": "crisp, upbeat, summarizing key specs",
+      "pauseAfter": 0.28,
+      "actions": [
+        { "type": "build", "step": 1, "at": 0.44 },
+        { "type": "cursor", "target": "6", "anchorX": 0.5, "anchorY": 0.5, "click": true, "at": 0.44 },
+        { "type": "highlight", "target": "6", "color": "cyan", "at": 0.46, "duration": 0.48 },
+        { "type": "build", "step": 2, "at": 0.62 }
+      ]
+    },
+    {
+      "id": "12.2",
+      "say": "Second, the damping ratio zeta. Plug in R, L, and C and we get one point five eight one one. Spot anything important about that number right away?",
+      "style": "curious, rising pitch, checking intuition",
+      "pauseAfter": 0.8,
+      "actions": [
+        { "type": "build", "step": 3, "at": 0.22 },
+        { "type": "cursor", "target": "10", "anchorX": 0.5, "anchorY": 0.5, "click": true, "at": 0.22 },
+        { "type": "highlight", "target": "10", "color": "pink", "at": 0.24, "duration": 0.58 },
+        { "type": "build", "step": 4, "at": 0.48 }
+      ]
+    },
+    {
+      "id": "12.3",
+      "say": "It's bigger than one — which tells us the resistor dominates and there's zero overshoot! And third, quality factor Q is just one over two zeta: point three one six two. Quick sanity check: notice that Q equals our exact magnitude right at resonance back on slide ten!",
+      "style": "pleased, excited connection, brisk pace",
+      "pauseAfter": 0.28,
+      "actions": [
+        { "type": "build", "step": 5, "at": 0.34 },
+        { "type": "cursor", "target": "14", "anchorX": 0.5, "anchorY": 0.5, "click": true, "at": 0.34 },
+        { "type": "circle", "target": "14", "color": "gold", "kind": "box", "at": 0.38, "duration": 0.55 },
+        { "type": "build", "step": 6, "at": 0.52 }
+      ]
+    },
+    {
+      "id": "12.4",
+      "say": "Let's double-check all three side by side on the scratch pad so you see the exact arithmetic.",
+      "style": "quick, casual, reassuring check",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "boardOpen", "title": "Side work — verifying ωₙ, ζ, and Q", "at": 0.06 },
+        { "type": "write", "tex": "\\omega_n = \\frac{1}{\\sqrt{10^{-7}}} = 3162.28\\text{ rad/s}", "accent": "cyan", "at": 0.14, "speed": 1.1 },
+        { "type": "write", "tex": "\\zeta = \\frac{10}{2}\\sqrt{\\frac{100\\times 10^{-6}}{10^{-3}}} = 5\\sqrt{0.1} = 1.5811", "accent": "pink", "at": 0.44, "speed": 1.05 },
+        { "type": "write", "tex": "Q = \\frac{1}{2\\zeta} = \\frac{1}{3.1623} = 0.3162", "accent": "gold", "at": 0.72, "speed": 1.15 },
+        { "type": "boardErase", "at": 0.9 },
+        { "type": "boardClose", "at": 0.97 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "slide": 6,
+  "width": 1920,
+  "height": 1080,
+  "emuWidth": 12191695,
+  "emuHeight": 6858000,
+  "buildCount": 3,
+  "builds": [
+    {
+      "index": 0,
+      "delayMs": 0,
+      "image": "lessons/signals2/slide06/build-00.png",
+      "newlyRevealedSpids": [],
+      "revealedSpids": [],
+      "label": "Base slide"
+    },
+    {
+      "index": 1,
+      "delayMs": 900,
+      "image": "lessons/signals2/slide06/build-01.png",
+      "newlyRevealedSpids": [
+        "5"
+      ],
+      "revealedSpids": [
+        "5"
+      ],
+      "label": "Picture 4"
+    },
+    {
+      "index": 2,
+      "delayMs": 1350,
+      "image": "lessons/signals2/slide06/build-02.png",
+      "newlyRevealedSpids": [
+        "6"
+      ],
+      "revealedSpids": [
+        "5",
+        "6"
+      ],
+      "label": "Picture 5"
+    }
+  ],
+  "shapes": [
+    {
+      "id": "2",
+      "name": "!!orb",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 1008.0,
+        "y": 648.0,
+        "w": 864.0,
+        "h": 864.0
+      },
+      "emu": {
+        "x": 6400800,
+        "y": 4114800,
+        "w": 5486400,
+        "h": 5486400
+      }
+    },
+    {
+      "id": "3",
+      "name": "!!badge",
+      "kind": "shape",
+      "text": "2",
+      "bbox": {
+        "x": 86.4,
+        "y": 57.6,
+        "w": 103.7,
+        "h": 103.7
+      },
+      "emu": {
+        "x": 548640,
+        "y": 365760,
+        "w": 658368,
+        "h": 658368
+      }
+    },
+    {
+      "id": "2",
+      "name": "!!title",
+      "kind": "shape",
+      "text": "Standard second-order form",
+      "bbox": {
+        "x": 223.2,
+        "y": 60.5,
+        "w": 1584.0,
+        "h": 93.6
+      },
+      "emu": {
+        "x": 1417320,
+        "y": 384048,
+        "w": 10058400,
+        "h": 594360
+      }
+    },
+    {
+      "id": "4",
+      "name": "TextBox 3",
+      "kind": "shape",
+      "text": "b) Express the transfer function in standard second-order form.",
+      "bbox": {
+        "x": 223.2,
+        "y": 161.3,
+        "w": 1612.8,
+        "h": 86.4
+      },
+      "emu": {
+        "x": 1417320,
+        "y": 1024128,
+        "w": 10241280,
+        "h": 548640
+      }
+    },
+    {
+      "id": "5",
+      "name": "Picture 4",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 129.6,
+        "y": 280.8,
+        "w": 938.7,
+        "h": 135.3
+      },
+      "emu": {
+        "x": 822960,
+        "y": 1783080,
+        "w": 5960351,
+        "h": 858877
+      }
+    },
+    {
+      "id": "6",
+      "name": "Picture 5",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 129.6,
+        "y": 470.8,
+        "w": 500.9,
+        "h": 159.7
+      },
+      "emu": {
+        "x": 822960,
+        "y": 2989429,
+        "w": 3180868,
+        "h": 1014252
+      }
+    }
+  ]
+}

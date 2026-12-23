@@ -1,0 +1,60 @@
+{
+  "slide": 9,
+  "title": "Response at f = 100 Hz",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "leadInSec": 0.4,
+  "tailOutSec": 0.65,
+  "lines": [
+    {
+      "id": "9.1",
+      "say": "Let's test-drive those formulas at three real frequencies, starting low at one hundred hertz. First convert hertz to radians per second: two pi times one hundred gives six twenty-eight point three two.",
+      "style": "upbeat, brisk, inviting numerical walkthrough",
+      "pauseAfter": 0.25,
+      "actions": [
+        { "type": "build", "step": 1, "at": 0.4 },
+        { "type": "highlight", "target": "37", "color": "cyan", "at": 0.44, "duration": 0.52 },
+        { "type": "cursor", "target": "37", "anchorX": 0.65, "anchorY": 0.5, "click": true, "at": 0.46 }
+      ]
+    },
+    {
+      "id": "9.2",
+      "say": "Drop that into the denominator and we get point nine six zero five two plus j point six two eight three two. Watch that vector sit snugly in Quadrant One.",
+      "style": "energetic, vivid geometric explanation",
+      "pauseAfter": 0.28,
+      "actions": [
+        { "type": "build", "step": 2, "at": 0.1 },
+        { "type": "circle", "target": "38", "color": "pink", "kind": "box", "at": 0.15, "duration": 0.45 },
+        { "type": "plot", "kind": "phasor", "mode": "open", "fromValue": 10, "toValue": 100, "rect": { "x": 896, "y": 176, "w": 968, "h": 884 }, "duration": 0.6, "at": 0.34 },
+        { "type": "plot", "kind": "phasor", "mode": "close", "at": 0.96 }
+      ]
+    },
+    {
+      "id": "9.3",
+      "say": "So the magnitude barely dips — point eight seven one three, or minus one point two zero dB — and the output lags by minus thirty-three point one nine degrees. Still right inside the passband!",
+      "style": "pleased, confident, smooth payoff",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "clear", "at": 0.02 },
+        { "type": "build", "step": 3, "at": 0.16 },
+        { "type": "cursor", "target": "41", "anchorX": 0.5, "anchorY": 0.5, "click": true, "at": 0.16 },
+        { "type": "highlight", "target": "41", "color": "cyan", "at": 0.18, "duration": 0.36 },
+        { "type": "build", "step": 4, "at": 0.5 },
+        { "type": "cursor", "target": "44", "anchorX": 0.5, "anchorY": 0.5, "click": true, "at": 0.5 },
+        { "type": "highlight", "target": "44", "color": "pink", "at": 0.52, "duration": 0.32 },
+        { "type": "build", "step": 5, "at": 0.72 },
+        { "type": "circle", "target": "45", "color": "gold", "kind": "underline", "at": 0.75, "duration": 0.25 }
+      ]
+    },
+    {
+      "id": "9.4",
+      "say": "Look at the gold dot sitting near the top left of the Bode plot — barely down from zero dB at one hundred hertz.",
+      "style": "warm, relaxed, pointing out the plot",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "plot", "kind": "bode", "mode": "open", "fromValue": 10, "toValue": 100, "rect": { "x": 896, "y": 176, "w": 968, "h": 884 }, "duration": 0.72, "at": 0.06 },
+        { "type": "plot", "kind": "bode", "mode": "close", "at": 0.96 }
+      ]
+    }
+  ]
+}

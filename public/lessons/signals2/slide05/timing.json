@@ -1,0 +1,48 @@
+{
+  "slide": 5,
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "hasAudio": false,
+  "leadInSec": 0.4,
+  "tailOutSec": 0.65,
+  "totalDurationSec": 41.565,
+  "generatedAt": "2026-12-23T13:20:22.175Z",
+  "lines": [
+    {
+      "id": "5.1",
+      "hash": "481f2803b92382bef6467d2893013756671c2e649981453a097c9715c484a60c",
+      "audioFile": null,
+      "startSec": 0.4,
+      "durationSec": 11.536,
+      "pauseAfterSec": 0.28,
+      "cached": false
+    },
+    {
+      "id": "5.2",
+      "hash": "44e4419abf228a7a0ca819951cf09f52fa81870d4d6bcfd0aeaf0fc1dde36c6e",
+      "audioFile": null,
+      "startSec": 12.216,
+      "durationSec": 10.181,
+      "pauseAfterSec": 0.28,
+      "cached": false
+    },
+    {
+      "id": "5.3",
+      "hash": "ae46e8de310f0dd2af1b651106a33340edff6715186e9266e57e2bbb47b05535",
+      "audioFile": null,
+      "startSec": 22.677,
+      "durationSec": 10.519,
+      "pauseAfterSec": 0.25,
+      "cached": false
+    },
+    {
+      "id": "5.4",
+      "hash": "4f3f749cf40f885959936e829adb00988414f54f0438a10512c6e6560e7be72f",
+      "audioFile": null,
+      "startSec": 33.446,
+      "durationSec": 7.469,
+      "pauseAfterSec": 0.3,
+      "cached": false
+    }
+  ]
+}

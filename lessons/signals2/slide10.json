@@ -1,0 +1,60 @@
+{
+  "slide": 10,
+  "title": "Response at f = 503.29 Hz",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "leadInSec": 0.4,
+  "tailOutSec": 0.65,
+  "lines": [
+    {
+      "id": "10.1",
+      "say": "Now crank the frequency right up to the natural frequency: five hundred three point two nine hertz. That puts omega at three thousand one hundred sixty-two point two six radians per second.",
+      "style": "energetic, excited highlight on natural frequency",
+      "pauseAfter": 0.25,
+      "actions": [
+        { "type": "build", "step": 1, "at": 0.38 },
+        { "type": "highlight", "target": "36", "color": "cyan", "at": 0.42, "duration": 0.54 },
+        { "type": "cursor", "target": "36", "anchorX": 0.6, "anchorY": 0.5, "click": true, "at": 0.44 }
+      ]
+    },
+    {
+      "id": "10.2",
+      "say": "Look at that gorgeous cancellation in the denominator: the real part hits exactly zero! All that's left is pure imaginary j three point one six two three — pointing straight up the imaginary axis.",
+      "style": "delighted, vivid, clear emphasis on zero real part",
+      "pauseAfter": 0.28,
+      "actions": [
+        { "type": "build", "step": 2, "at": 0.08 },
+        { "type": "circle", "target": "37", "color": "gold", "kind": "box", "at": 0.14, "duration": 0.34 },
+        { "type": "plot", "kind": "phasor", "mode": "open", "fromValue": 100, "toValue": 503.29, "rect": { "x": 896, "y": 176, "w": 968, "h": 884 }, "duration": 0.62, "at": 0.32 },
+        { "type": "plot", "kind": "phasor", "mode": "close", "at": 0.96 }
+      ]
+    },
+    {
+      "id": "10.3",
+      "say": "The magnitude lands at point three one six two, and — no calculator needed for the angle — straight up means the denominator sits at plus ninety, so H drops right to minus ninety degrees! In decibels, that's minus ten point zero zero dB.",
+      "style": "pleased, confident, brisk rhythm",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "clear", "at": 0.02 },
+        { "type": "build", "step": 3, "at": 0.1 },
+        { "type": "cursor", "target": "40", "anchorX": 0.5, "anchorY": 0.5, "click": true, "at": 0.1 },
+        { "type": "highlight", "target": "40", "color": "cyan", "at": 0.12, "duration": 0.28 },
+        { "type": "build", "step": 4, "at": 0.44 },
+        { "type": "cursor", "target": "43", "anchorX": 0.5, "anchorY": 0.5, "click": true, "at": 0.44 },
+        { "type": "highlight", "target": "43", "color": "pink", "at": 0.46, "duration": 0.28 },
+        { "type": "build", "step": 5, "at": 0.78 },
+        { "type": "circle", "target": "44", "color": "gold", "kind": "underline", "at": 0.8, "duration": 0.2 }
+      ]
+    },
+    {
+      "id": "10.4",
+      "say": "Watch the Bode dot slide right down to minus ten dB and exactly minus ninety degrees — classic resonance fingerprint.",
+      "style": "warm, crisp, wrapping up the key point",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "plot", "kind": "bode", "mode": "open", "fromValue": 100, "toValue": 503.29, "rect": { "x": 896, "y": 176, "w": 968, "h": 884 }, "duration": 0.75, "at": 0.06 },
+        { "type": "plot", "kind": "bode", "mode": "close", "at": 0.96 }
+      ]
+    }
+  ]
+}

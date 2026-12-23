@@ -1,0 +1,377 @@
+{
+  "slide": 12,
+  "width": 1920,
+  "height": 1080,
+  "emuWidth": 12191695,
+  "emuHeight": 6858000,
+  "buildCount": 7,
+  "builds": [
+    {
+      "index": 0,
+      "delayMs": 0,
+      "image": "lessons/signals2/slide12/build-00.png",
+      "newlyRevealedSpids": [],
+      "revealedSpids": [],
+      "label": "Base slide"
+    },
+    {
+      "index": 1,
+      "delayMs": 900,
+      "image": "lessons/signals2/slide12/build-01.png",
+      "newlyRevealedSpids": [
+        "6"
+      ],
+      "revealedSpids": [
+        "6"
+      ],
+      "label": "3162.28"
+    },
+    {
+      "index": 2,
+      "delayMs": 1350,
+      "image": "lessons/signals2/slide12/build-02.png",
+      "newlyRevealedSpids": [
+        "7"
+      ],
+      "revealedSpids": [
+        "6",
+        "7"
+      ],
+      "label": "Picture 6"
+    },
+    {
+      "index": 3,
+      "delayMs": 1800,
+      "image": "lessons/signals2/slide12/build-03.png",
+      "newlyRevealedSpids": [
+        "10"
+      ],
+      "revealedSpids": [
+        "6",
+        "7",
+        "10"
+      ],
+      "label": "1.5811"
+    },
+    {
+      "index": 4,
+      "delayMs": 2250,
+      "image": "lessons/signals2/slide12/build-04.png",
+      "newlyRevealedSpids": [
+        "11"
+      ],
+      "revealedSpids": [
+        "6",
+        "7",
+        "10",
+        "11"
+      ],
+      "label": "Picture 10"
+    },
+    {
+      "index": 5,
+      "delayMs": 2700,
+      "image": "lessons/signals2/slide12/build-05.png",
+      "newlyRevealedSpids": [
+        "14"
+      ],
+      "revealedSpids": [
+        "6",
+        "7",
+        "10",
+        "11",
+        "14"
+      ],
+      "label": "0.3162"
+    },
+    {
+      "index": 6,
+      "delayMs": 3150,
+      "image": "lessons/signals2/slide12/build-06.png",
+      "newlyRevealedSpids": [
+        "15"
+      ],
+      "revealedSpids": [
+        "6",
+        "7",
+        "10",
+        "11",
+        "14",
+        "15"
+      ],
+      "label": "Picture 14"
+    }
+  ],
+  "shapes": [
+    {
+      "id": "2",
+      "name": "!!orb",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 1008.0,
+        "y": 648.0,
+        "w": 864.0,
+        "h": 864.0
+      },
+      "emu": {
+        "x": 6400800,
+        "y": 4114800,
+        "w": 5486400,
+        "h": 5486400
+      }
+    },
+    {
+      "id": "3",
+      "name": "!!badge",
+      "kind": "shape",
+      "text": "4",
+      "bbox": {
+        "x": 86.4,
+        "y": 57.6,
+        "w": 103.7,
+        "h": 103.7
+      },
+      "emu": {
+        "x": 548640,
+        "y": 365760,
+        "w": 658368,
+        "h": 658368
+      }
+    },
+    {
+      "id": "2",
+      "name": "!!title",
+      "kind": "shape",
+      "text": "Frequency, damping and quality factor",
+      "bbox": {
+        "x": 223.2,
+        "y": 60.5,
+        "w": 1584.0,
+        "h": 93.6
+      },
+      "emu": {
+        "x": 1417320,
+        "y": 384048,
+        "w": 10058400,
+        "h": 594360
+      }
+    },
+    {
+      "id": "4",
+      "name": "!!c1",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 86.4,
+        "y": 273.6,
+        "w": 561.6,
+        "h": 662.4
+      },
+      "emu": {
+        "x": 548640,
+        "y": 1737360,
+        "w": 3566160,
+        "h": 4206240
+      }
+    },
+    {
+      "id": "5",
+      "name": "TextBox 4",
+      "kind": "shape",
+      "text": "a) Calculate the natural angular frequency.",
+      "bbox": {
+        "x": 129.6,
+        "y": 309.6,
+        "w": 475.2,
+        "h": 115.2
+      },
+      "emu": {
+        "x": 822959,
+        "y": 1965960,
+        "w": 3017520,
+        "h": 731520
+      }
+    },
+    {
+      "id": "6",
+      "name": "TextBox 5",
+      "kind": "shape",
+      "text": "3162.28",
+      "bbox": {
+        "x": 86.4,
+        "y": 475.2,
+        "w": 561.6,
+        "h": 129.6
+      },
+      "emu": {
+        "x": 548640,
+        "y": 3017520,
+        "w": 3566160,
+        "h": 822960
+      }
+    },
+    {
+      "id": "7",
+      "name": "Picture 6",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 206.4,
+        "y": 691.2,
+        "w": 321.6,
+        "h": 119.5
+      },
+      "emu": {
+        "x": 1310777,
+        "y": 4389120,
+        "w": 2041884,
+        "h": 758531
+      }
+    },
+    {
+      "id": "8",
+      "name": "!!c2",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 676.8,
+        "y": 273.6,
+        "w": 561.6,
+        "h": 662.4
+      },
+      "emu": {
+        "x": 4297679,
+        "y": 1737360,
+        "w": 3566160,
+        "h": 4206240
+      }
+    },
+    {
+      "id": "9",
+      "name": "TextBox 8",
+      "kind": "shape",
+      "text": "b) Calculate the damping ratio (zeta).",
+      "bbox": {
+        "x": 720.0,
+        "y": 309.6,
+        "w": 475.2,
+        "h": 115.2
+      },
+      "emu": {
+        "x": 4571999,
+        "y": 1965960,
+        "w": 3017520,
+        "h": 731520
+      }
+    },
+    {
+      "id": "10",
+      "name": "TextBox 9",
+      "kind": "shape",
+      "text": "1.5811",
+      "bbox": {
+        "x": 676.8,
+        "y": 475.2,
+        "w": 561.6,
+        "h": 129.6
+      },
+      "emu": {
+        "x": 4297679,
+        "y": 3017520,
+        "w": 3566160,
+        "h": 822960
+      }
+    },
+    {
+      "id": "11",
+      "name": "Picture 10",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 846.6,
+        "y": 691.2,
+        "w": 222.1,
+        "h": 127.2
+      },
+      "emu": {
+        "x": 5375530,
+        "y": 4389120,
+        "w": 1410458,
+        "h": 807733
+      }
+    },
+    {
+      "id": "12",
+      "name": "!!c3",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 1267.2,
+        "y": 273.6,
+        "w": 561.6,
+        "h": 662.4
+      },
+      "emu": {
+        "x": 8046719,
+        "y": 1737360,
+        "w": 3566160,
+        "h": 4206240
+      }
+    },
+    {
+      "id": "13",
+      "name": "TextBox 12",
+      "kind": "shape",
+      "text": "c) Determine the quality factor (Q)",
+      "bbox": {
+        "x": 1310.4,
+        "y": 309.6,
+        "w": 475.2,
+        "h": 115.2
+      },
+      "emu": {
+        "x": 8321040,
+        "y": 1965960,
+        "w": 3017520,
+        "h": 731520
+      }
+    },
+    {
+      "id": "14",
+      "name": "TextBox 13",
+      "kind": "shape",
+      "text": "0.3162",
+      "bbox": {
+        "x": 1267.2,
+        "y": 475.2,
+        "w": 561.6,
+        "h": 129.6
+      },
+      "emu": {
+        "x": 8046719,
+        "y": 3017520,
+        "w": 3566160,
+        "h": 822960
+      }
+    },
+    {
+      "id": "15",
+      "name": "Picture 14",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 1376.9,
+        "y": 691.2,
+        "w": 342.2,
+        "h": 132.4
+      },
+      "emu": {
+        "x": 8743255,
+        "y": 4389120,
+        "w": 2173089,
+        "h": 840534
+      }
+    }
+  ]
+}

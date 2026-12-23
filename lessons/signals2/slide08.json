@@ -1,0 +1,53 @@
+{
+  "slide": 8,
+  "title": "Frequency-response function",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "leadInSec": 0.4,
+  "tailOutSec": 0.65,
+  "lines": [
+    {
+      "id": "8.1",
+      "say": "With our poles mapped out, let's switch from the s-plane to real sine-wave frequencies by plugging s equals j omega into H of s. Since j omega squared equals minus omega squared, the denominator splits cleanly into a real part and an imaginary part.",
+      "style": "energetic, crisp, brisk transition into frequency domain",
+      "pauseAfter": 0.28,
+      "actions": [
+        { "type": "build", "step": 1, "at": 0.25 },
+        { "type": "highlight", "target": "5", "color": "cyan", "at": 0.3, "duration": 0.65 },
+        { "type": "cursor", "target": "5", "anchorX": 0.52, "anchorY": 0.62, "click": true, "at": 0.38 }
+      ]
+    },
+    {
+      "id": "8.2",
+      "say": "To grab the magnitude, take one over the length of that complex denominator — square root of real squared plus imaginary squared.",
+      "style": "quick, casual, steady algebra pace",
+      "pauseAfter": 0.25,
+      "actions": [
+        { "type": "build", "step": 2, "at": 0.16 },
+        { "type": "highlight", "target": "6", "color": "pink", "at": 0.22, "duration": 0.72 },
+        { "type": "cursor", "target": "6", "anchorX": 0.55, "anchorY": 0.6, "click": true, "at": 0.3 }
+      ]
+    },
+    {
+      "id": "8.3",
+      "say": "And the phase angle is minus the inverse tangent of imaginary over real. Careful right here: <short pause> once omega crosses above omega-n, the real part flips negative!",
+      "style": "serious, emphatic, slightly slower warning",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "build", "step": 3, "at": 0.1 },
+        { "type": "circle", "target": "7", "color": "gold", "kind": "ellipse", "at": 0.16, "duration": 0.55 },
+        { "type": "build", "step": 4, "at": 0.64 },
+        { "type": "highlight", "target": "8", "color": "gold", "at": 0.68, "duration": 0.32 }
+      ]
+    },
+    {
+      "id": "8.4",
+      "say": "On a calculator, raw arctan ignores that minus sign and lands in the wrong quadrant. Always keep track of the denominator's sign — in quadrant two, subtract one hundred eighty from the numerator's angle, or just use atan2.",
+      "style": "warm, helpful, confident exam-saving tip",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "cursor", "target": "8", "anchorX": 0.45, "anchorY": 0.5, "at": 0.25 }
+      ]
+    }
+  ]
+}

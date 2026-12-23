@@ -1,0 +1,58 @@
+{
+  "slide": 5,
+  "title": "Deriving the transfer function",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "leadInSec": 0.4,
+  "tailOutSec": 0.65,
+  "lines": [
+    {
+      "id": "5.1",
+      "say": "Time to turn that circuit diagram into algebra. Walk around the loop with Kirchhoff's voltage law: input voltage equals the drop across R, plus L di dt, plus the capacitor voltage we want.",
+      "style": "confident, crisp, brisk engineering walkthrough",
+      "pauseAfter": 0.28,
+      "actions": [
+        { "type": "build", "step": 1, "at": 0.16 },
+        { "type": "highlight", "target": "5", "color": "cyan", "at": 0.2, "duration": 0.72 },
+        { "type": "cursor", "target": "5", "anchorX": 0.22, "anchorY": 0.5, "click": true, "at": 0.24 },
+        { "type": "cursor", "target": "5", "anchorX": 0.85, "anchorY": 0.5, "at": 0.72 }
+      ]
+    },
+    {
+      "id": "5.2",
+      "say": "Now substitute the capacitor rule, i equals C dvC dt, straight into that loop equation. Notice how the derivative of i turns straight into a second derivative of vC.",
+      "style": "quick, casual, smooth algebra flow",
+      "pauseAfter": 0.28,
+      "actions": [
+        { "type": "build", "step": 2, "at": 0.42 },
+        { "type": "highlight", "target": "6", "color": "pink", "at": 0.46, "duration": 0.5 },
+        { "type": "cursor", "target": "6", "anchorX": 0.25, "anchorY": 0.5, "click": true, "at": 0.48 }
+      ]
+    },
+    {
+      "id": "5.3",
+      "say": "Let's check the Laplace step quickly on the board. Assuming zero initial conditions, each time derivative simply multiplies by s — one derivative gives s, two derivatives give s squared.",
+      "style": "helpful, brisk, clear tutor pace",
+      "pauseAfter": 0.25,
+      "actions": [
+        { "type": "boardOpen", "title": "Side work — Laplace transform (zero IC)", "at": 0.08 },
+        { "type": "write", "tex": "LC s^2 V_C(s) + RC s V_C(s) + V_C(s) = V_{in}(s)", "caption": "Replace d/dt → s and d²/dt² → s²", "accent": "cyan", "at": 0.18, "speed": 1.05 },
+        { "type": "write", "tex": "V_C(s)\\bigl(LC s^2 + RC s + 1\\bigr) = V_{in}(s)", "accent": "pink", "at": 0.58, "speed": 1.1 }
+      ]
+    },
+    {
+      "id": "5.4",
+      "say": "Divide output by input, and boom — there's our transfer function: one over LC s squared plus RC s plus one.",
+      "style": "pleased, confident payoff",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "boardErase", "at": 0.02 },
+        { "type": "boardClose", "at": 0.22 },
+        { "type": "build", "step": 3, "at": 0.3 },
+        { "type": "build", "step": 4, "at": 0.45 },
+        { "type": "circle", "target": "8", "color": "gold", "kind": "box", "at": 0.5, "duration": 0.48 },
+        { "type": "cursor", "target": "8", "anchorX": 0.65, "anchorY": 0.5, "click": true, "at": 0.48 }
+      ]
+    }
+  ]
+}

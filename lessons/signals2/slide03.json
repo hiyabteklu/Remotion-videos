@@ -1,0 +1,57 @@
+{
+  "slide": 3,
+  "title": "Frequency response",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "leadInSec": 0.4,
+  "tailOutSec": 0.65,
+  "lines": [
+    {
+      "id": "3.1",
+      "say": "Before crunching numbers, let's get the big idea straight. Feed a sine wave into an LTI circuit and wait for the startup wiggle to fade away — what comes out is still a sine wave at the exact same frequency.",
+      "style": "lively, conversational, painting a clear mental picture",
+      "pauseAfter": 0.28,
+      "actions": [
+        { "type": "build", "step": 1, "at": 0.08 },
+        { "type": "build", "step": 2, "at": 0.34 },
+        { "type": "highlight", "target": "6", "color": "cyan", "at": 0.36, "duration": 0.6 },
+        { "type": "cursor", "target": "6", "anchorX": 0.4, "anchorY": 0.45, "at": 0.38 }
+      ]
+    },
+    {
+      "id": "3.2",
+      "say": "So frequency response is simply evaluating the transfer function H of s right along the imaginary axis — set s equal to j omega.",
+      "style": "crisp, confident, steady emphasis on s equals j omega",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "build", "step": 3, "at": 0.45 },
+        { "type": "circle", "target": "7", "color": "cyan", "kind": "ellipse", "at": 0.5, "duration": 0.48 },
+        { "type": "cursor", "target": "7", "anchorX": 0.5, "anchorY": 0.5, "click": true, "at": 0.48 }
+      ]
+    },
+    {
+      "id": "3.3",
+      "say": "Now only two things about that sine wave can change: its size, and its timing. Magnitude response tells us the amplitude ratio — output over input. Phase response tells us how far ahead or behind the output wave shifts in angle.",
+      "style": "brisk, clear, contrasting the two ideas",
+      "pauseAfter": 0.32,
+      "actions": [
+        { "type": "build", "step": 4, "at": 0.06 },
+        { "type": "build", "step": 5, "at": 0.32 },
+        { "type": "highlight", "target": "10", "color": "gold", "at": 0.34, "duration": 0.62 },
+        { "type": "cursor", "target": "10", "anchorX": 0.35, "anchorY": 0.25, "at": 0.36 },
+        { "type": "cursor", "target": "10", "anchorX": 0.35, "anchorY": 0.62, "at": 0.72 }
+      ]
+    },
+    {
+      "id": "3.4",
+      "say": "Put them together in one clean line: multiply the input amplitude A by the magnitude, and add the phase shift inside the cosine. Everything else in this assignment builds on that single equation.",
+      "style": "warm, pleased, reassuring wrap-up",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "build", "step": 6, "at": 0.14 },
+        { "type": "circle", "target": "11", "color": "gold", "kind": "box", "at": 0.22, "duration": 0.72 },
+        { "type": "cursor", "target": "11", "anchorX": 0.5, "anchorY": 0.5, "at": 0.28 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "slide": 4,
+  "title": "Natural frequency and bandwidth",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "leadInSec": 0.4,
+  "tailOutSec": 0.65,
+  "lines": [
+    {
+      "id": "4.1",
+      "say": "Imagine ripping the resistor right out of our circuit so zero energy gets burned as heat. What happens if you charge the capacitor and let go?",
+      "style": "curious, imaginative, rising pitch",
+      "pauseAfter": 0.8,
+      "actions": [
+        { "type": "build", "step": 1, "at": 0.08 },
+        { "type": "build", "step": 2, "at": 0.4 },
+        { "type": "highlight", "target": "6", "color": "cyan", "at": 0.42, "duration": 0.52 }
+      ]
+    },
+    {
+      "id": "4.2",
+      "say": "Watch it live! All the energy sloshes straight back and forth between the capacitor's electric field and the inductor's magnetic field forever — trading off perfectly at the natural frequency, one over root LC.",
+      "style": "energetic, excited discovery, brisk pace",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "build", "step": 3, "at": 0.72 },
+        { "type": "plot", "kind": "energy-lc", "mode": "open", "rect": { "x": 968, "y": 274, "w": 872, "h": 706 }, "duration": 0.82, "at": 0.04 },
+        { "type": "plot", "kind": "energy-lc", "mode": "close", "at": 0.94 },
+        { "type": "circle", "target": "7", "color": "cyan", "kind": "box", "at": 0.74, "duration": 0.24 }
+      ]
+    },
+    {
+      "id": "4.3",
+      "say": "And bandwidth answers a super practical question: which frequencies actually make it through the filter with at least half their passband power? Careful — half power means voltage drops to one over root two, NOT one half!",
+      "style": "serious, emphatic on one over root two, helpful tutor warning",
+      "pauseAfter": 0.32,
+      "actions": [
+        { "type": "clear", "at": 0.02 },
+        { "type": "build", "step": 4, "at": 0.06 },
+        { "type": "build", "step": 5, "at": 0.24 },
+        { "type": "highlight", "target": "10", "color": "gold", "at": 0.26, "duration": 0.38 },
+        { "type": "build", "step": 6, "at": 0.62 },
+        { "type": "circle", "target": "11", "color": "gold", "kind": "box", "at": 0.66, "duration": 0.34 },
+        { "type": "cursor", "target": "11", "anchorX": 0.5, "anchorY": 0.5, "click": true, "at": 0.64 }
+      ]
+    },
+    {
+      "id": "4.4",
+      "say": "That factor of point seven zero seven is minus three decibels — and it also controls how fast the circuit responds and how much noise slips through.",
+      "style": "warm, relaxed, clear summary",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "cursor", "target": "10", "anchorX": 0.5, "anchorY": 0.5, "at": 0.2 }
+      ]
+    }
+  ]
+}

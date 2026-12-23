@@ -4,10 +4,80 @@
   "height": 1080,
   "slideCount": 15,
   "slides": {
+    "1": {
+      "slide": 1,
+      "buildCount": 3,
+      "meta": "lessons/signals2/slide01/meta.json"
+    },
+    "2": {
+      "slide": 2,
+      "buildCount": 5,
+      "meta": "lessons/signals2/slide02/meta.json"
+    },
+    "3": {
+      "slide": 3,
+      "buildCount": 7,
+      "meta": "lessons/signals2/slide03/meta.json"
+    },
+    "4": {
+      "slide": 4,
+      "buildCount": 7,
+      "meta": "lessons/signals2/slide04/meta.json"
+    },
+    "5": {
+      "slide": 5,
+      "buildCount": 5,
+      "meta": "lessons/signals2/slide05/meta.json"
+    },
+    "6": {
+      "slide": 6,
+      "buildCount": 3,
+      "meta": "lessons/signals2/slide06/meta.json"
+    },
     "7": {
       "slide": 7,
       "buildCount": 9,
       "meta": "lessons/signals2/slide07/meta.json"
+    },
+    "8": {
+      "slide": 8,
+      "buildCount": 5,
+      "meta": "lessons/signals2/slide08/meta.json"
+    },
+    "9": {
+      "slide": 9,
+      "buildCount": 6,
+      "meta": "lessons/signals2/slide09/meta.json"
+    },
+    "10": {
+      "slide": 10,
+      "buildCount": 6,
+      "meta": "lessons/signals2/slide10/meta.json"
+    },
+    "11": {
+      "slide": 11,
+      "buildCount": 6,
+      "meta": "lessons/signals2/slide11/meta.json"
+    },
+    "12": {
+      "slide": 12,
+      "buildCount": 7,
+      "meta": "lessons/signals2/slide12/meta.json"
+    },
+    "13": {
+      "slide": 13,
+      "buildCount": 7,
+      "meta": "lessons/signals2/slide13/meta.json"
+    },
+    "14": {
+      "slide": 14,
+      "buildCount": 6,
+      "meta": "lessons/signals2/slide14/meta.json"
+    },
+    "15": {
+      "slide": 15,
+      "buildCount": 3,
+      "meta": "lessons/signals2/slide15/meta.json"
     }
   }
 }

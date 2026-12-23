@@ -1,0 +1,305 @@
+{
+  "slide": 3,
+  "width": 1920,
+  "height": 1080,
+  "emuWidth": 12191695,
+  "emuHeight": 6858000,
+  "buildCount": 7,
+  "builds": [
+    {
+      "index": 0,
+      "delayMs": 0,
+      "image": "lessons/signals2/slide03/build-00.png",
+      "newlyRevealedSpids": [],
+      "revealedSpids": [],
+      "label": "Base slide"
+    },
+    {
+      "index": 1,
+      "delayMs": 900,
+      "image": "lessons/signals2/slide03/build-01.png",
+      "newlyRevealedSpids": [
+        "5"
+      ],
+      "revealedSpids": [
+        "5"
+      ],
+      "label": "a) Define frequency response."
+    },
+    {
+      "index": 2,
+      "delayMs": 1350,
+      "image": "lessons/signals2/slide03/build-02.png",
+      "newlyRevealedSpids": [
+        "6"
+      ],
+      "revealedSpids": [
+        "5",
+        "6"
+      ],
+      "label": "The steady-state behaviour of a linear time-invariant system for sinusoidal inputs, as a function of frequency. It is the transfer function evaluated on the imaginary axis."
+    },
+    {
+      "index": 3,
+      "delayMs": 1750,
+      "image": "lessons/signals2/slide03/build-03.png",
+      "newlyRevealedSpids": [
+        "7"
+      ],
+      "revealedSpids": [
+        "5",
+        "6",
+        "7"
+      ],
+      "label": "Picture 6"
+    },
+    {
+      "index": 4,
+      "delayMs": 2200,
+      "image": "lessons/signals2/slide03/build-04.png",
+      "newlyRevealedSpids": [
+        "9"
+      ],
+      "revealedSpids": [
+        "5",
+        "6",
+        "7",
+        "9"
+      ],
+      "label": "b) Explain the difference between magnitude response and phase response."
+    },
+    {
+      "index": 5,
+      "delayMs": 2650,
+      "image": "lessons/signals2/slide03/build-05.png",
+      "newlyRevealedSpids": [
+        "10"
+      ],
+      "revealedSpids": [
+        "5",
+        "6",
+        "7",
+        "9",
+        "10"
+      ],
+      "label": "Magnitude response |H(jω)| is the ratio of output to input amplitude.Phase response ∠H(jω) is the phase shift of the output relative to the input."
+    },
+    {
+      "index": 6,
+      "delayMs": 3050,
+      "image": "lessons/signals2/slide03/build-06.png",
+      "newlyRevealedSpids": [
+        "11"
+      ],
+      "revealedSpids": [
+        "5",
+        "6",
+        "7",
+        "9",
+        "10",
+        "11"
+      ],
+      "label": "Picture 10"
+    }
+  ],
+  "shapes": [
+    {
+      "id": "2",
+      "name": "!!orb",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 1368.0,
+        "y": 547.2,
+        "w": 792.0,
+        "h": 792.0
+      },
+      "emu": {
+        "x": 8686800,
+        "y": 3474720,
+        "w": 5029200,
+        "h": 5029200
+      }
+    },
+    {
+      "id": "3",
+      "name": "!!badge",
+      "kind": "shape",
+      "text": "1",
+      "bbox": {
+        "x": 86.4,
+        "y": 57.6,
+        "w": 103.7,
+        "h": 103.7
+      },
+      "emu": {
+        "x": 548640,
+        "y": 365760,
+        "w": 658368,
+        "h": 658368
+      }
+    },
+    {
+      "id": "2",
+      "name": "!!title",
+      "kind": "shape",
+      "text": "Frequency response",
+      "bbox": {
+        "x": 223.2,
+        "y": 60.5,
+        "w": 1584.0,
+        "h": 93.6
+      },
+      "emu": {
+        "x": 1417320,
+        "y": 384048,
+        "w": 10058400,
+        "h": 594360
+      }
+    },
+    {
+      "id": "4",
+      "name": "!!c1",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 86.4,
+        "y": 273.6,
+        "w": 849.6,
+        "h": 705.6
+      },
+      "emu": {
+        "x": 548640,
+        "y": 1737360,
+        "w": 5394960,
+        "h": 4480560
+      }
+    },
+    {
+      "id": "5",
+      "name": "TextBox 4",
+      "kind": "shape",
+      "text": "a) Define frequency response.",
+      "bbox": {
+        "x": 136.8,
+        "y": 309.6,
+        "w": 748.8,
+        "h": 115.2
+      },
+      "emu": {
+        "x": 868680,
+        "y": 1965960,
+        "w": 4754880,
+        "h": 731520
+      }
+    },
+    {
+      "id": "6",
+      "name": "TextBox 5",
+      "kind": "shape",
+      "text": "The steady-state behaviour of a linear time-invariant system for sinusoidal inputs, as a function of frequency. It is the transfer function evaluated on the imaginary axis.",
+      "bbox": {
+        "x": 136.8,
+        "y": 439.2,
+        "w": 748.8,
+        "h": 331.2
+      },
+      "emu": {
+        "x": 868680,
+        "y": 2788920,
+        "w": 4754880,
+        "h": 2103120
+      }
+    },
+    {
+      "id": "7",
+      "name": "Picture 6",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 320.7,
+        "y": 792.0,
+        "w": 381.0,
+        "h": 80.1
+      },
+      "emu": {
+        "x": 2036569,
+        "y": 5029200,
+        "w": 2419100,
+        "h": 508421
+      }
+    },
+    {
+      "id": "8",
+      "name": "!!c2",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 983.5,
+        "y": 273.6,
+        "w": 849.6,
+        "h": 705.6
+      },
+      "emu": {
+        "x": 6245352,
+        "y": 1737360,
+        "w": 5394960,
+        "h": 4480560
+      }
+    },
+    {
+      "id": "9",
+      "name": "TextBox 8",
+      "kind": "shape",
+      "text": "b) Explain the difference between magnitude response and phase response.",
+      "bbox": {
+        "x": 1033.9,
+        "y": 309.6,
+        "w": 748.8,
+        "h": 115.2
+      },
+      "emu": {
+        "x": 6565392,
+        "y": 1965960,
+        "w": 4754880,
+        "h": 731520
+      }
+    },
+    {
+      "id": "10",
+      "name": "TextBox 9",
+      "kind": "shape",
+      "text": "Magnitude response |H(jω)| is the ratio of output to input amplitude.Phase response ∠H(jω) is the phase shift of the output relative to the input.",
+      "bbox": {
+        "x": 1033.9,
+        "y": 439.2,
+        "w": 748.8,
+        "h": 331.2
+      },
+      "emu": {
+        "x": 6565392,
+        "y": 2788920,
+        "w": 4754880,
+        "h": 2103120
+      }
+    },
+    {
+      "id": "11",
+      "name": "Picture 10",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 1117.8,
+        "y": 792.0,
+        "w": 581.1,
+        "h": 62.6
+      },
+      "emu": {
+        "x": 7097755,
+        "y": 5029200,
+        "w": 3690152,
+        "h": 397716
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "slide": 11,
+  "title": "Response at f = 1000 Hz",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "leadInSec": 0.4,
+  "tailOutSec": 0.65,
+  "lines": [
+    {
+      "id": "11.1",
+      "say": "One more jump — double the frequency up to one thousand hertz, so omega hits six thousand two hundred eighty-three point one nine radians per second.",
+      "style": "brisk, energetic, keeping momentum rolling",
+      "pauseAfter": 0.25,
+      "actions": [
+        { "type": "build", "step": 1, "at": 0.34 },
+        { "type": "highlight", "target": "36", "color": "cyan", "at": 0.38, "duration": 0.56 },
+        { "type": "cursor", "target": "36", "anchorX": 0.65, "anchorY": 0.5, "click": true, "at": 0.4 }
+      ]
+    },
+    {
+      "id": "11.2",
+      "say": "Remember that trap I warned you about on slide eight? <short pause> Look at the real part now: minus two point nine four seven eight four! That swings the denominator vector past ninety degrees into Quadrant Two.",
+      "style": "serious, emphatic reminder, then vivid discovery",
+      "pauseAfter": 0.28,
+      "actions": [
+        { "type": "build", "step": 2, "at": 0.14 },
+        { "type": "circle", "target": "37", "color": "gold", "kind": "box", "at": 0.2, "duration": 0.28 },
+        { "type": "plot", "kind": "phasor", "mode": "open", "fromValue": 503.29, "toValue": 1000, "rect": { "x": 896, "y": 176, "w": 968, "h": 884 }, "duration": 0.6, "at": 0.32 },
+        { "type": "plot", "kind": "phasor", "mode": "close", "at": 0.96 }
+      ]
+    },
+    {
+      "id": "11.3",
+      "say": "Magnitude falls sharply to point one four four one. And because we respect Quadrant Two, the true phase is minus one hundred fifteen point one three degrees — NOT positive sixty-four! That's minus sixteen point eight three dB.",
+      "style": "confident, pleased, emphatic on the true angle",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "clear", "at": 0.02 },
+        { "type": "build", "step": 3, "at": 0.08 },
+        { "type": "cursor", "target": "40", "anchorX": 0.5, "anchorY": 0.5, "click": true, "at": 0.08 },
+        { "type": "highlight", "target": "40", "color": "cyan", "at": 0.1, "duration": 0.24 },
+        { "type": "build", "step": 4, "at": 0.36 },
+        { "type": "cursor", "target": "43", "anchorX": 0.5, "anchorY": 0.5, "click": true, "at": 0.36 },
+        { "type": "highlight", "target": "43", "color": "pink", "at": 0.38, "duration": 0.34 },
+        { "type": "build", "step": 5, "at": 0.78 },
+        { "type": "circle", "target": "44", "color": "gold", "kind": "underline", "at": 0.8, "duration": 0.2 }
+      ]
+    },
+    {
+      "id": "11.4",
+      "say": "Sweep that dot all the way past one kilohertz and you can literally see the low-pass filter rolling off fast while phase drifts toward minus one eighty.",
+      "style": "warm, engaging takeaway",
+      "pauseAfter": 0.3,
+      "actions": [
+        { "type": "plot", "kind": "bode", "mode": "open", "fromValue": 503.29, "toValue": 1000, "rect": { "x": 896, "y": 176, "w": 968, "h": 884 }, "duration": 0.75, "at": 0.06 },
+        { "type": "plot", "kind": "bode", "mode": "close", "at": 0.96 }
+      ]
+    }
+  ]
+}

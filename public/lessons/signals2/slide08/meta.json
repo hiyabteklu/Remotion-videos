@@ -1,0 +1,218 @@
+{
+  "slide": 8,
+  "width": 1920,
+  "height": 1080,
+  "emuWidth": 12191695,
+  "emuHeight": 6858000,
+  "buildCount": 5,
+  "builds": [
+    {
+      "index": 0,
+      "delayMs": 0,
+      "image": "lessons/signals2/slide08/build-00.png",
+      "newlyRevealedSpids": [],
+      "revealedSpids": [],
+      "label": "Base slide"
+    },
+    {
+      "index": 1,
+      "delayMs": 900,
+      "image": "lessons/signals2/slide08/build-01.png",
+      "newlyRevealedSpids": [
+        "5"
+      ],
+      "revealedSpids": [
+        "5"
+      ],
+      "label": "Picture 4"
+    },
+    {
+      "index": 2,
+      "delayMs": 1350,
+      "image": "lessons/signals2/slide08/build-02.png",
+      "newlyRevealedSpids": [
+        "6"
+      ],
+      "revealedSpids": [
+        "5",
+        "6"
+      ],
+      "label": "Picture 5"
+    },
+    {
+      "index": 3,
+      "delayMs": 1800,
+      "image": "lessons/signals2/slide08/build-03.png",
+      "newlyRevealedSpids": [
+        "7"
+      ],
+      "revealedSpids": [
+        "5",
+        "6",
+        "7"
+      ],
+      "label": "Picture 6"
+    },
+    {
+      "index": 4,
+      "delayMs": 2250,
+      "image": "lessons/signals2/slide08/build-04.png",
+      "newlyRevealedSpids": [
+        "8"
+      ],
+      "revealedSpids": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "label": "For ω > ωₙ the angle is taken in the second quadrant of the denominator."
+    }
+  ],
+  "shapes": [
+    {
+      "id": "2",
+      "name": "!!orb",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": -360.0,
+        "y": 504.0,
+        "w": 864.0,
+        "h": 864.0
+      },
+      "emu": {
+        "x": -2286000,
+        "y": 3200400,
+        "w": 5486400,
+        "h": 5486400
+      }
+    },
+    {
+      "id": "3",
+      "name": "!!badge",
+      "kind": "shape",
+      "text": "3",
+      "bbox": {
+        "x": 86.4,
+        "y": 57.6,
+        "w": 103.7,
+        "h": 103.7
+      },
+      "emu": {
+        "x": 548640,
+        "y": 365760,
+        "w": 658368,
+        "h": 658368
+      }
+    },
+    {
+      "id": "2",
+      "name": "!!title",
+      "kind": "shape",
+      "text": "Frequency-response function",
+      "bbox": {
+        "x": 223.2,
+        "y": 60.5,
+        "w": 1584.0,
+        "h": 93.6
+      },
+      "emu": {
+        "x": 1417320,
+        "y": 384048,
+        "w": 10058400,
+        "h": 594360
+      }
+    },
+    {
+      "id": "4",
+      "name": "TextBox 3",
+      "kind": "shape",
+      "text": "a) Derive the frequency-response function (H(jw)).",
+      "bbox": {
+        "x": 223.2,
+        "y": 161.3,
+        "w": 1612.8,
+        "h": 86.4
+      },
+      "emu": {
+        "x": 1417320,
+        "y": 1024128,
+        "w": 10241280,
+        "h": 548640
+      }
+    },
+    {
+      "id": "5",
+      "name": "Picture 4",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 129.6,
+        "y": 280.8,
+        "w": 679.0,
+        "h": 126.4
+      },
+      "emu": {
+        "x": 822960,
+        "y": 1783080,
+        "w": 4311652,
+        "h": 802770
+      }
+    },
+    {
+      "id": "6",
+      "name": "Picture 5",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 129.6,
+        "y": 461.9,
+        "w": 806.8,
+        "h": 135.3
+      },
+      "emu": {
+        "x": 822960,
+        "y": 2933322,
+        "w": 5123054,
+        "h": 858877
+      }
+    },
+    {
+      "id": "7",
+      "name": "Picture 6",
+      "kind": "image",
+      "text": "",
+      "bbox": {
+        "x": 129.6,
+        "y": 651.9,
+        "w": 627.4,
+        "h": 127.8
+      },
+      "emu": {
+        "x": 822960,
+        "y": 4139671,
+        "w": 3983638,
+        "h": 811401
+      }
+    },
+    {
+      "id": "8",
+      "name": "TextBox 7",
+      "kind": "shape",
+      "text": "For ω > ωₙ the angle is taken in the second quadrant of the denominator.",
+      "bbox": {
+        "x": 129.6,
+        "y": 834.4,
+        "w": 1656.0,
+        "h": 46.1
+      },
+      "emu": {
+        "x": 822960,
+        "y": 5298545,
+        "w": 10515600,
+        "h": 292608
+      }
+    }
+  ]
+}

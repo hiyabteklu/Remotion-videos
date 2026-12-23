@@ -1,0 +1,46 @@
+{
+  "slide": 14,
+  "title": "Classification: overdamped",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "leadInSec": 0.4,
+  "tailOutSec": 0.65,
+  "lines": [
+    {
+      "id": "14.1",
+      "say": "All the clues now point to one crisp verdict. Because our damping ratio zeta is one point five eight one one — clearly greater than one — this circuit is overdamped.",
+      "style": "confident, authoritative, satisfied reveal",
+      "pauseAfter": 0.28,
+      "actions": [
+        { "type": "build", "step": 1, "at": 0.28 },
+        { "type": "highlight", "target": "5", "color": "gold", "at": 0.32, "duration": 0.62 },
+        { "type": "cursor", "target": "5", "anchorX": 0.45, "anchorY": 0.5, "click": true, "at": 0.36 }
+      ]
+    },
+    {
+      "id": "14.2",
+      "say": "That matches all three signatures we proved: two distinct real negative poles, a step response that glides smoothly to one volt without oscillating, and no resonant peak on the magnitude curve.",
+      "style": "brisk, clear, checking off each signature",
+      "pauseAfter": 0.28,
+      "actions": [
+        { "type": "build", "step": 2, "at": 0.18 },
+        { "type": "cursor", "target": "6", "anchorX": 0.35, "anchorY": 0.5, "at": 0.2 },
+        { "type": "build", "step": 3, "at": 0.45 },
+        { "type": "cursor", "target": "7", "anchorX": 0.35, "anchorY": 0.5, "at": 0.47 },
+        { "type": "build", "step": 4, "at": 0.74 },
+        { "type": "cursor", "target": "8", "anchorX": 0.35, "anchorY": 0.5, "at": 0.76 },
+        { "type": "build", "step": 5, "at": 0.88 }
+      ]
+    },
+    {
+      "id": "14.3",
+      "say": "Here's the visual proof — compare all three damping cases on one graph! Pink is underdamped with heavy overshoot, green is critically damped right on the edge, and our cyan overdamped curve climbs smoothly with zero ringing and settles cleanly within about four milliseconds.",
+      "style": "energetic, vivid, comparing the three curves",
+      "pauseAfter": 0.32,
+      "actions": [
+        { "type": "plot", "kind": "step-response", "mode": "open", "rect": { "x": 936, "y": 235, "w": 904, "h": 720 }, "duration": 0.72, "at": 0.05 },
+        { "type": "plot", "kind": "step-response", "mode": "close", "at": 0.98 }
+      ]
+    }
+  ]
+}

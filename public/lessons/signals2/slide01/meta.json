@@ -1,0 +1,153 @@
+{
+  "slide": 1,
+  "width": 1920,
+  "height": 1080,
+  "emuWidth": 12191695,
+  "emuHeight": 6858000,
+  "buildCount": 3,
+  "builds": [
+    {
+      "index": 0,
+      "delayMs": 0,
+      "image": "lessons/signals2/slide01/build-00.png",
+      "newlyRevealedSpids": [],
+      "revealedSpids": [],
+      "label": "Base slide"
+    },
+    {
+      "index": 1,
+      "delayMs": 900,
+      "image": "lessons/signals2/slide01/build-01.png",
+      "newlyRevealedSpids": [
+        "3"
+      ],
+      "revealedSpids": [
+        "3"
+      ],
+      "label": "HARAMAYA UNIVERSITY · School of Electrical and Computer Engineering"
+    },
+    {
+      "index": 2,
+      "delayMs": 1300,
+      "image": "lessons/signals2/slide01/build-02.png",
+      "newlyRevealedSpids": [
+        "4"
+      ],
+      "revealedSpids": [
+        "3",
+        "4"
+      ],
+      "label": "Frequency Response Analysis of a Series RLC Circuit"
+    }
+  ],
+  "shapes": [
+    {
+      "id": "2",
+      "name": "!!orb",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 1238.4,
+        "y": -288.0,
+        "w": 936.0,
+        "h": 936.0
+      },
+      "emu": {
+        "x": 7863840,
+        "y": -1828800,
+        "w": 5943600,
+        "h": 5943600
+      }
+    },
+    {
+      "id": "3",
+      "name": "TextBox 2",
+      "kind": "shape",
+      "text": "HARAMAYA UNIVERSITY · School of Electrical and Computer Engineering",
+      "bbox": {
+        "x": 129.6,
+        "y": 216.0,
+        "w": 1656.0,
+        "h": 57.6
+      },
+      "emu": {
+        "x": 822960,
+        "y": 1371600,
+        "w": 10515600,
+        "h": 365760
+      }
+    },
+    {
+      "id": "2",
+      "name": "!!title",
+      "kind": "shape",
+      "text": "Assignment No. 2",
+      "bbox": {
+        "x": 129.6,
+        "y": 302.4,
+        "w": 1656.0,
+        "h": 93.6
+      },
+      "emu": {
+        "x": 822960,
+        "y": 1920240,
+        "w": 10515600,
+        "h": 594360
+      }
+    },
+    {
+      "id": "4",
+      "name": "TextBox 3",
+      "kind": "shape",
+      "text": "Frequency Response Analysis of a Series RLC Circuit",
+      "bbox": {
+        "x": 129.6,
+        "y": 460.8,
+        "w": 1656.0,
+        "h": 115.2
+      },
+      "emu": {
+        "x": 822960,
+        "y": 2926080,
+        "w": 10515600,
+        "h": 731520
+      }
+    },
+    {
+      "id": "5",
+      "name": "!!w1",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 0.0,
+        "y": 662.4,
+        "w": 1920.0,
+        "h": 288.0
+      },
+      "emu": {
+        "x": 0,
+        "y": 4206240,
+        "w": 12191695,
+        "h": 1828800
+      }
+    },
+    {
+      "id": "6",
+      "name": "!!w2",
+      "kind": "shape",
+      "text": "",
+      "bbox": {
+        "x": 0.0,
+        "y": 727.2,
+        "w": 1920.0,
+        "h": 158.4
+      },
+      "emu": {
+        "x": 0,
+        "y": 4617720,
+        "w": 12191695,
+        "h": 1005839
+      }
+    }
+  ]
+}

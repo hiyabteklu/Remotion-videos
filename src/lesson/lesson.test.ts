@@ -173,3 +173,68 @@ test('slide 07 script compiles cleanly against exported PPTX meta.json', () => {
     }
   }
 });
+
+test('all 15 slideNN.json files exist, share one voice/model, have unique openings, and compile cleanly', () => {
+  const openings = new Set<string>();
+  for (let n = 1; n <= 15; n++) {
+    const pad = String(n).padStart(2, '0');
+    const scriptPath = `lessons/signals2/slide${pad}.json`;
+    const metaPath = `public/lessons/signals2/slide${pad}/meta.json`;
+    const timingPath = `public/lessons/signals2/slide${pad}/timing.json`;
+
+    assert.ok(fs.existsSync(scriptPath), `Missing ${scriptPath}`);
+    assert.ok(fs.existsSync(metaPath), `Missing ${metaPath}`);
+    assert.ok(fs.existsSync(timingPath), `Missing ${timingPath}`);
+
+    const script = JSON.parse(fs.readFileSync(scriptPath, 'utf8')) as LessonSlideScript;
+    const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8')) as SlideMeta;
+    const manifest = JSON.parse(fs.readFileSync(timingPath, 'utf8')) as SlideTimingManifest;
+
+    assert.equal(script.slide, n, `${scriptPath} slide number mismatch`);
+    assert.equal(script.model, 'gemini-3.8-flash-tts', `${scriptPath} model mismatch`);
+    assert.equal(script.voice, 'Charon', `${scriptPath} voice mismatch`);
+    assert.ok(script.lines.length >= 2, `${scriptPath} should have >= 2 lines`);
+
+    const opener = script.lines[0].say.trim().split(/\s+/).slice(0, 4).join(' ').toLowerCase();
+    assert.ok(!openings.has(opener), `Duplicate slide opener "${opener}" on slide ${n}`);
+    openings.add(opener);
+
+    const timeline = compileSlideTimeline(script, manifest, 30);
+    assert.ok(timeline.totalFrames > 60, `Slide ${n} totalFrames too small`);
+
+    // Check every line non-overlapping, every action valid, and builds monotonic
+    for (let i = 1; i < timeline.lines.length; i++) {
+      assert.ok(
+        timeline.lines[i].startFrame >= timeline.lines[i - 1].endFrame,
+        `Slide ${n} line ${timeline.lines[i].id} overlaps previous line`,
+      );
+    }
+
+    for (const act of script.lines.flatMap((l) => l.actions)) {
+      assert.ok(act.at >= 0 && act.at <= 1, `Slide ${n} action "at" out of range: ${act.at}`);
+      if ('target' in act && act.target) {
+        assert.ok(
+          findShapeBBox(meta, act.target) !== null,
+          `Slide ${n} missing PPTX shape target "${act.target}"`,
+        );
+      }
+      if (act.type === 'build') {
+        assert.ok(
+          act.step >= 0 && act.step < meta.builds.length,
+          `Slide ${n} build step ${act.step} out of range 0..${meta.builds.length - 1}`,
+        );
+      }
+    }
+
+    let prevBuild = 0;
+    for (const act of timeline.actions) {
+      if (act.action.type === 'build') {
+        assert.ok(
+          act.action.step >= prevBuild,
+          `Slide ${n} build regressed from ${prevBuild} to ${act.action.step}`,
+        );
+        prevBuild = act.action.step;
+      }
+    }
+  }
+});
