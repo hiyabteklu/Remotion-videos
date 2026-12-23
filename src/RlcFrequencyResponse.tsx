@@ -35,8 +35,8 @@ const Label: React.FC<{children: React.ReactNode}> = ({children}) => (
   <div style={{fontSize: 17, letterSpacing: 3.2, color: C.sage, fontWeight: 700, textTransform: 'uppercase'}}>{children}</div>
 );
 
-const Heading: React.FC<{children: React.ReactNode; size?: number}> = ({children, size = 48}) => (
-  <div style={{fontSize: size, lineHeight: 1.12, letterSpacing: -1.6, color: C.text, fontWeight: 700}}>{children}</div>
+const Heading: React.FC<{children: React.ReactNode; size?: number; color?: string}> = ({children, size = 48, color = C.text}) => (
+  <div style={{fontSize: size, lineHeight: 1.12, letterSpacing: -1.6, color, fontWeight: 700}}>{children}</div>
 );
 
 const Formula: React.FC<{children: React.ReactNode; size?: number; color?: string}> = ({children, size = 34, color = C.bright}) => (
@@ -77,7 +77,7 @@ const ResponseCurve = ({frame}: {frame: number}) => {
   const progress = interpolate(frame, [1510, 1900], [0, 1], clamp);
   const pts = Array.from({length: 90}, (_, i) => {
     const x = 40 + i * 5.8;
-    const w = Math.pow(10, (i / 89) * 2.5);
+    const w = 2 * Math.PI * Math.pow(10, 1 + (i / 89) * 3);
     const R = 10, L = 0.001, cap = 0.0001;
     const re = 1 - L * cap * w * w;
     const im = R * cap * w;
