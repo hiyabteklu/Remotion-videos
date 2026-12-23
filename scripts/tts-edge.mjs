@@ -7,6 +7,7 @@ import path from "node:path";
 const VOICE = process.env.EDGE_TTS_VOICE || "en-US-AndrewNeural";
 const LESSONS = path.resolve("lessons/signals2");
 const OUT = path.resolve("public/lessons/signals2");
+const MAX_TRIES = 15;
 
 const i = process.argv.indexOf("--slide");
 const selection = (i > -1 ? process.argv[i + 1] : "all").trim().toLowerCase();
@@ -23,11 +24,17 @@ function synth(text, wav) {
   const mp3 = `${wav}.mp3`;
   for (let attempt = 1; ; attempt++) {
     try {
-      execFileSync("edge-tts", [`--voice=${VOICE}`, `--text=${text}`, `--write-media=${mp3}`], { stdio: "inherit", timeout: 120000 });
+      // stderr is captured so dropped connections don't flood the log with tracebacks
+      execFileSync("edge-tts", [`--voice=${VOICE}`, `--text=${text}`, `--write-media=${mp3}`], { stdio: "pipe", timeout: 120000 });
       break;
     } catch (err) {
-      if (attempt === 4) throw err;
-      execFileSync("sleep", [String(attempt * 5)]);
+      if (attempt === MAX_TRIES) {
+        console.error(String(err.stderr || err.message));
+        throw new Error(`edge-tts failed ${MAX_TRIES} times`);
+      }
+      const wait = Math.min(attempt * 5, 30);
+      console.log(`[edge-tts]   dropped, retry ${attempt} in ${wait}s`);
+      execFileSync("sleep", [String(wait)]);
     }
   }
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", mp3, "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", "-map_metadata", "-1", "-bitexact", wav]);
